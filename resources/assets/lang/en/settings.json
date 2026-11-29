@@ -39,6 +39,22 @@
     "client_default_sub_clients_disabled": {
       "LABEL": "New clients: cannot add sub clients",
       "PLACEHOLDER": "When checked, new clients start with \"Cannot add sub clients, super clients or share servers\" turned on, unless the request says otherwise. It can be changed per client on the client's page. Existing clients are not affected."
+    },
+    "turnstile_admin_login": {
+      "LABEL": "Turnstile on the administrator login",
+      "PLACEHOLDER": "When checked, the administrator login and forgot password pages ask for a Cloudflare Turnstile check. Only takes effect once the site key and the secret key are both saved. Scripts that sign in with a username and password stop working while this is on: use an API key for them. If nobody can sign in, run \"php artisan turnstile:disable\" on the server."
+    },
+    "turnstile_client_login": {
+      "LABEL": "Turnstile on the client login",
+      "PLACEHOLDER": "When checked, the client login and forgot password pages ask for a Cloudflare Turnstile check. Only takes effect once the site key and the secret key are both saved. Clients signed in by an Integration (e.g. a billing system) or by an administrator are not asked."
+    },
+    "turnstile_site_key": {
+      "LABEL": "Turnstile site key",
+      "PLACEHOLDER": "From a Turnstile widget in your Cloudflare account. The widget's hostname list must include the admin and client panel hostnames."
+    },
+    "turnstile_secret_key": {
+      "LABEL": "Turnstile secret key",
+      "PLACEHOLDER": "The secret key of the same Turnstile widget."
     }
   },
   "Email Settings": {

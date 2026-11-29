@@ -65,6 +65,9 @@
       },
       "write": {
         "LABEL": "Edit"
+      },
+      "upload": {
+        "LABEL": "Upload Custom Packages"
       }
     },
     "theme": {

@@ -10,7 +10,12 @@
    *
    * @ngInject
    */
-  function TemplateSuggestedChangeListFactory(List, ListConfirm, Modal) {
+  function TemplateSuggestedChangeListFactory(
+    List,
+    ListConfirm,
+    Modal,
+    Permission
+  ) {
     return function () {
       var list = List("template/suggested-change");
       list.confirm = ListConfirm(
@@ -19,8 +24,17 @@
       );
       list.overwrite = overwrite;
 
-      list.bulk.add("Overwrite Current", overwrite);
-      list.bulk.add("Delete", list.confirm.delete);
+      list.canWrite = false;
+
+      Permission.has("pxe.settings.write").then(function (can) {
+        list.canWrite = can;
+        if (!can) {
+          return;
+        }
+
+        list.bulk.add("Overwrite Current", overwrite);
+        list.bulk.add("Delete", list.confirm.delete);
+      });
 
       return list;
 

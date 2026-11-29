@@ -26,6 +26,7 @@ block columns
         translate="app.action.EDIT"
       )
       a.btn.btn-warning(
+        ng-if="table.list.list.canWrite"
         ng-click="table.list.list.overwrite([row])"
         translate="template.suggested-change.list.OVERWRITE"
       )

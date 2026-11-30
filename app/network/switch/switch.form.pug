@@ -90,8 +90,9 @@ div(ng-if="switchForm.input.use_ssh_ip")
       )
     .col-xs-6
       input.form-control(
-        type="text",
-        placeholder="{{ 'switch.form.ssh.password.PLACEHOLDER' | translate }}",
+        type="password",
+        autocomplete="new-password",
+        placeholder="{{ (switchForm.form.input.ssh_pass_set ? 'switch.form.ssh.password.PLACEHOLDER_SAVED' : 'switch.form.ssh.password.PLACEHOLDER') | translate }}",
         ng-model="switchForm.input.ssh_pass"
       )
 
@@ -102,10 +103,19 @@ div(ng-if="switchForm.input.use_ssh_ip")
   option(ng-value="{{ 1 }}", translate="switch.form.enable.type.NONE")
 
 div(ng-if="switchForm.input.ssh_en_type !== 1")
-  +field("{{ 'switch.form.enable.password.LABEL' | translate }}", "enable_pass")(
-    placeholder="{{ 'switch.form.enable.password.PLACEHOLDER' | translate }}",
-    ng-model="switchForm.input.ssh_en_pass"
-  )
+  +label("{{ 'switch.form.enable.password.LABEL' | translate }}", "enable_pass")
+    input#form-enable_pass.form-control(
+      type="password",
+      name="enable_pass",
+      autocomplete="new-password",
+      placeholder="{{ (switchForm.form.input.ssh_en_pass_set ? 'switch.form.enable.password.PLACEHOLDER_SAVED' : 'switch.form.enable.password.PLACEHOLDER') | translate }}",
+      ng-model="switchForm.input.ssh_en_pass",
+      ng-disabled="switchForm.input.clear_ssh_en_pass"
+    )
+    div(ng-if="switchForm.form.input.ssh_en_pass_set")
+      +checkbox("{{ 'switch.form.enable.password.REMOVE' | translate }}")(
+        ng-model="switchForm.input.clear_ssh_en_pass"
+      )
 
 div(ng-if="switchForm.form.input.id")
   +label("{{ 'switch.form.ssh_host_key.LABEL' | translate }}")
@@ -127,10 +137,14 @@ div(ng-if="switchForm.form.input.id")
     )
     p.help-block(translate="switch.form.ssh_host_key.HELP_TEXT")
 
-+field("{{ 'switch.form.snmp.LABEL' | translate }}", "snmp")(
-  placeholder="{{ 'switch.form.snmp.PLACEHOLDER' | translate }}",
-  ng-model="switchForm.input.snmp_pass"
-)
++label("{{ 'switch.form.snmp.LABEL' | translate }}", "snmp")
+  input#form-snmp.form-control(
+    type="password",
+    name="snmp",
+    autocomplete="new-password",
+    placeholder="{{ (switchForm.form.input.snmp_pass_set ? 'switch.form.snmp.PLACEHOLDER_SAVED' : 'switch.form.snmp.PLACEHOLDER') | translate }}",
+    ng-model="switchForm.input.snmp_pass"
+  )
 
 hr
 

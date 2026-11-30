@@ -70,7 +70,8 @@
         "PLACEHOLDER": "SSH Username"
       },
       "password": {
-        "PLACEHOLDER": "SSH Password"
+        "PLACEHOLDER": "SSH Password",
+        "PLACEHOLDER_SAVED": "Saved. Type a new password to replace it."
       }
     },
     "ssh_host_key": {
@@ -88,12 +89,15 @@
       },
       "password": {
         "LABEL": "(En)able Pass",
-        "PLACEHOLDER": "Optional. Leave blank if enable does not require a password."
+        "PLACEHOLDER": "Optional. Leave blank if enable does not require a password.",
+        "PLACEHOLDER_SAVED": "Saved. Type a new password to replace it.",
+        "REMOVE": "Remove the saved password"
       }
     },
     "snmp": {
       "LABEL": "SNMP Key",
-      "PLACEHOLDER": "SNMP Community / Key"
+      "PLACEHOLDER": "SNMP Community / Key",
+      "PLACEHOLDER_SAVED": "Saved. Type a new value to replace it."
     },
     "type": {
       "LABEL": "Type",

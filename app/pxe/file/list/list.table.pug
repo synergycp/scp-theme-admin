@@ -16,9 +16,16 @@ block columns
   td(
       ng-bind="row.group.name"
     )
-  td(
-    ng-bind="'http'+(row.http.use_https ? 's' : '')+'://'+row.http.host+':'+ row.http.port"
-  )
+  td
+    span(
+      ng-bind="row.http.https.in_use ? 'https://'+row.http.host+':'+row.http.https_port : 'http://'+row.http.host+':'+row.http.port"
+    )
+    |  
+    span.label.label-warning(
+      ng-if="row.http.use_https && !row.http.https.in_use"
+      translate="pxe.file.list.HTTPS_PENDING"
+      uib-tooltip="{{ row.http.https.error }}"
+    )
   td(
     ng-bind="row.health.version || '—'"
   )

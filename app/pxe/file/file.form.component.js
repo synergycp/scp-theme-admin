@@ -8,6 +8,7 @@
       host: '',
       port: '',
       use_https: false,
+      https_port: '',
       api_key: ''
     },
     ssh: {
@@ -69,6 +70,12 @@
 
     function getData() {
         var data = _.clone(pxeFileForm.input);
+        // `http.https` is status the API reports, not a setting. An empty
+        // port means "use the default".
+        data.http = _.omit(data.http, 'https');
+        if (!data.http.https_port) {
+          delete data.http.https_port;
+        }
         data.group_id = pxeFileForm.groups.getSelected('id') || null;
         data.parent_id = pxeFileForm.parentServers.getSelected('id') || null;
 

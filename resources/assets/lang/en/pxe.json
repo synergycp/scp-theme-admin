@@ -273,6 +273,7 @@
     "file": {
         "list": {
             "TITLE": "Deploy File Servers",
+            "HTTPS_PENDING": "HTTPS pending",
             "filter": {
                 "search": {
                     "LABEL": "Search",
@@ -318,7 +319,17 @@
                 "PLACEHOLDER": ""
             },
             "https": {
-                "LABEL": "Use HTTPS"
+                "LABEL": "Use HTTPS",
+                "HELP": "The file server must be registered by a hostname that points to it. After saving, it gets its own certificate and the connection switches to HTTPS once that works.",
+                "port": {
+                    "LABEL": "HTTPS API Port",
+                    "PLACEHOLDER": "4003"
+                },
+                "status": {
+                    "LABEL": "HTTPS Status",
+                    "IN_USE": "In use",
+                    "PENDING": "Not in use yet. Save the settings to start the setup."
+                }
             },
             "api_key": {
                 "LABEL": "API Key"

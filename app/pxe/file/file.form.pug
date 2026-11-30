@@ -58,6 +58,29 @@ hr
     ng-model="pxeFileForm.input.http.use_https"
   )
 
+div(ng-if="pxeFileForm.input.http.use_https")
+  +field("{{ 'pxe.file.form.https.port.LABEL' | translate }}", "https_port")(
+    placeholder="{{ 'pxe.file.form.https.port.PLACEHOLDER' | translate }}"
+    ng-model="pxeFileForm.input.http.https_port"
+  )
+  +label("{{ 'pxe.file.form.https.status.LABEL' | translate }}")
+    p.form-control-static.text-success(
+      ng-if="pxeFileForm.input.http.https.in_use"
+      translate="pxe.file.form.https.status.IN_USE"
+    )
+    p.form-control-static.text-warning(
+      ng-if="!pxeFileForm.input.http.https.in_use"
+    )
+      span(
+        ng-if="pxeFileForm.input.http.https.error"
+        ng-bind="pxeFileForm.input.http.https.error"
+      )
+      span(
+        ng-if="!pxeFileForm.input.http.https.error"
+        translate="pxe.file.form.https.status.PENDING"
+      )
+    p.help-block(translate="pxe.file.form.https.HELP")
+
 +field("{{ 'pxe.file.form.api_key.LABEL' | translate }}", "api_key")(
   ng-model="pxeFileForm.input.http.api_key"
 )

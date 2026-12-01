@@ -80,6 +80,19 @@ div(ng-if="pxeFileForm.input.http.use_https")
         translate="pxe.file.form.https.status.PENDING"
       )
     p.help-block(translate="pxe.file.form.https.HELP")
+  div(ng-if="pxeFileForm.input.http.https.in_use && pxeFileForm.input.http.https.certificate.expires_at")
+    +label("{{ 'pxe.file.form.https.certificate.LABEL' | translate }}")
+      p.form-control-static(
+        date="pxeFileForm.input.http.https.certificate.expires_at"
+        format="medium"
+      )
+      p.form-control-static.text-warning(
+        ng-if="pxeFileForm.input.http.https.certificate.error"
+      )
+        span(translate="pxe.file.form.https.certificate.RENEWAL_FAILED")
+        |  
+        span(ng-bind="pxeFileForm.input.http.https.certificate.error")
+      p.help-block(translate="pxe.file.form.https.certificate.HELP")
 
 +field("{{ 'pxe.file.form.api_key.LABEL' | translate }}", "api_key")(
   ng-model="pxeFileForm.input.http.api_key"

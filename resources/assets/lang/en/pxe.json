@@ -329,6 +329,11 @@
                     "LABEL": "HTTPS Status",
                     "IN_USE": "In use",
                     "PENDING": "Not in use yet. Save the settings to start the setup."
+                },
+                "certificate": {
+                    "LABEL": "Certificate Expires",
+                    "RENEWAL_FAILED": "The last renewal failed:",
+                    "HELP": "The file server renews its certificate by itself, about 30 days before this date. Renewal needs port 80 on the file server to be reachable from the internet."
                 }
             },
             "api_key": {

@@ -33,6 +33,14 @@
       list.bulk.add("Assign Billing Date", handler(ServerAssign.billing.date));
       list.bulk.add("Suspend", handler(ServerAssign.suspend));
       list.bulk.add("Unsuspend", handler(ServerAssign.unsuspend));
+      list.bulk.add(
+        "Set Provisioning Hold",
+        list.patch.bind(null, { provisioning_hold: true })
+      );
+      list.bulk.add(
+        "Unset Provisioning Hold",
+        list.patch.bind(null, { provisioning_hold: false })
+      );
       list.bulk.add("Run Switch Commands", switchCommands);
       list.bulk.add("Delete", confirm.delete);
       list.bulk.add($translate.instant("server.modal.launch-kvm.TITLE"), handler(ServerAssign.launchKvm));

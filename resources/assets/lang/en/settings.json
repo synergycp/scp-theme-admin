@@ -69,6 +69,10 @@
     },
     "email_method": {
       "LABEL": "Email Method"
+    },
+    "disable_client_emails": {
+      "LABEL": "Disable sending emails to clients",
+      "PLACEHOLDER": "When enabled, no email addressed to a client is sent (account, password reset, suspension, bandwidth and OS-install notifications). Emails to admins are unaffected."
     }
   },
   "SMTP Settings": {

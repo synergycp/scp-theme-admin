@@ -149,6 +149,10 @@
       "LABEL": "Switch boot device to disk after OS install",
       "PLACEHOLDER": "When enabled, the server's IPMI permanent boot device and one-time boot flag are set to disk when the OS installer reaches the packages step, and again when the last install for the server is deleted. Disable this if you manage boot order outside of SynergyCP (e.g. servers left on network-first boot order, or a DHCP/iPXE setup that hands off to the local disk)."
     },
+    "console_session_expiration_hours": {
+      "LABEL": "Console Session Expiration",
+      "PLACEHOLDER": "How many hours a console session stays alive before the cleanup job closes it. Default 4. The job runs every 30 minutes and always compares against the current value, so lowering this closes sessions that are already older than the new limit."
+    },
     "sync_deprecated_templates": {
       "LABEL": "Sync deprecated templates",
       "PLACEHOLDER": "When enabled, OS templates the catalog marks as deprecated are added and updated like any other. When disabled, deprecated templates are skipped entirely; deprecated templates already in the app are left as they are."

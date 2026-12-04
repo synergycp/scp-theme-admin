@@ -11,7 +11,7 @@
     var helper = RouteHelpersProvider;
     $stateProvider
       .state('app.system.log.list', {
-        url: '?q',
+        url: '?q&user_type&user',
         title: 'Logs',
         controller: 'LogIndexCtrl as vm',
         templateUrl: helper.basepath('system/log/list/list.index.html'),

@@ -46,6 +46,10 @@
         "search": {
           "LABEL": "Search",
           "PLACEHOLDER": "Type to search..."
+        },
+        "user": {
+          "LABEL": "User",
+          "PLACEHOLDER": "Select a user..."
         }
       }
     }

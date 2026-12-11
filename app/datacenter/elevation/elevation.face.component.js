@@ -3,14 +3,10 @@
 
   var FW = 250;   // face width
   var RAIL = 14;  // rail width
-  var TYPE_LABELS = {
-    server: 'Server', 'switch': 'Switch', patch: 'Patch panel', fiber: 'Fiber panel', pdu: 'PDU', ups: 'UPS',
-    kvm: 'KVM', storage: 'Storage', shelf: 'Shelf', drawer: 'Drawer', blank: 'Blank', reservation: 'Reservation',
-  };
+  var tr = function (key) { return key; }; // $translate.instant, set by the controllers below
 
   angular
     .module('app.datacenter')
-    .constant('DCIM_TYPE_LABELS', TYPE_LABELS)
     .component('dcimElevationFace', {
       bindings: {
         rack: '<',
@@ -56,7 +52,7 @@
    */
   function label(item) {
     if (item.device && item.device.hidden) {
-      return TYPE_LABELS[item.type] + ' (no access)';
+      return tr('datacenter.elevation.NO_ACCESS', {type: tr('datacenter.type.' + item.type)});
     }
 
     return item.device && item.device.name ? item.device.name : item.name;
@@ -65,7 +61,8 @@
   /**
    * @ngInject
    */
-  function DcimElevationFaceCtrl($element, $scope, DcimGeometry, DCIM_UNIT_PX) {
+  function DcimElevationFaceCtrl($element, $scope, $translate, DcimGeometry, DCIM_UNIT_PX) {
+    tr = $translate.instant;
     var vm = this;
     var drag = null;
 
@@ -120,7 +117,7 @@
         }
         var gy = DcimGeometry.y(it.u, it.size, n);
         s += '<g class="ghost"><rect x="' + (RAIL + 2) + '" y="' + (gy + 1) + '" width="' + (FW - 2 * RAIL - 4) + '" height="' + (it.size * UH - 2) + '" rx="2" fill="none" stroke="#b0bec5" stroke-dasharray="3 3"/>' +
-          '<text x="' + (RAIL + 8) + '" y="' + (gy + 13.5) + '">' + (other === 'back' ? 'rear' : 'front') + ' half: ' + esc(trunc(label(it), 16)) + ' · free</text></g>';
+          '<text x="' + (RAIL + 8) + '" y="' + (gy + 13.5) + '">' + esc(tr('datacenter.elevation.GHOST', {face: tr('datacenter.face.' + other), name: trunc(label(it), 16)})) + '</text></g>';
       });
 
       items.forEach(function (it) {
@@ -130,22 +127,22 @@
         var iy = DcimGeometry.y(it.u, it.size, n);
         var h = it.size * UH - 2;
         var rear = it.depth === 'full' && it.face !== face;
-        var meta = (it.pending ? 'pending · ' : '') + it.size + 'U · ' + (rear ? 'rear' : it.depth);
+        var meta = (it.pending ? tr('datacenter.elevation.PENDING') + ' · ' : '') + it.size + 'U · ' + (rear ? tr('datacenter.face.back') : tr('datacenter.depth.' + it.depth));
         var x = RAIL + 2;
         var w = FW - 2 * RAIL - 4;
-        var sub = TYPE_LABELS[it.type] + (it.pending && it.expected_on ? ' · expected ' + it.expected_on : '');
+        var sub = tr('datacenter.type.' + it.type) + (it.pending && it.expected_on ? ' · ' + tr('datacenter.elevation.EXPECTED', {date: it.expected_on}) : '');
         var linked = it.device && !it.device.hidden;
 
         s += '<g class="item' + (rear ? ' rear' : '') + (it.pending ? ' pending' : '') + (linked ? ' linked' : '') +
           (vm.highlight === it.id ? ' hl' : '') + '" data-id="' + it.id + '">' +
-          '<title>' + esc(label(it)) + ' · ' + DcimGeometry.range(it.u, it.size) + ' · ' + meta + (linked ? ' · click to manage' : '') + '</title>' +
+          '<title>' + esc(label(it)) + ' · ' + esc(DcimGeometry.range(it.u, it.size) + ' · ' + meta + (linked ? ' · ' + tr('datacenter.elevation.CLICK_TO_MANAGE') : '')) + '</title>' +
           '<rect class="body" x="' + x + '" y="' + (iy + 1) + '" width="' + w + '" height="' + h + '" rx="2" fill="' + color(it.type) + '"/>' +
           (it.pending ? '<rect x="' + x + '" y="' + (iy + 1) + '" width="' + w + '" height="' + h + '" rx="2" fill="url(#pp-' + face + ')" pointer-events="none"/>' : '') +
           (rear ? '<rect x="' + x + '" y="' + (iy + 1) + '" width="' + w + '" height="' + h + '" rx="2" fill="url(#rh-' + face + ')"/>' : '') +
           '<text class="it-name" x="' + (RAIL + 8) + '" y="' + (iy + 14) + '">' + esc(trunc(label(it), 20)) + '</text>' +
           (it.size > 1 ? '<text class="it-sub" x="' + (RAIL + 8) + '" y="' + (iy + 28) + '">' + esc(trunc(sub, 30)) + '</text>' : '') +
-          '<text class="it-meta" x="' + (FW - RAIL - 24) + '" y="' + (iy + 14) + '" text-anchor="end">' + meta + '</text>' +
-          (vm.canEdit ? '<g class="it-edit" data-edit="' + it.id + '" transform="translate(' + (FW - RAIL - 12) + ' ' + (iy + 10) + ')"><title>Edit slot</title><circle r="7.5"/><path d="M-3 2.7l4.5-4.5 1.3 1.3-4.5 4.5H-3z"/></g>' : '') +
+          '<text class="it-meta" x="' + (FW - RAIL - 24) + '" y="' + (iy + 14) + '" text-anchor="end">' + esc(meta) + '</text>' +
+          (vm.canEdit ? '<g class="it-edit" data-edit="' + it.id + '" transform="translate(' + (FW - RAIL - 12) + ' ' + (iy + 10) + ')"><title>' + esc(tr('datacenter.slot.TITLE_EDIT')) + '</title><circle r="7.5"/><path d="M-3 2.7l4.5-4.5 1.3 1.3-4.5 4.5H-3z"/></g>' : '') +
           '</g>';
       });
 

@@ -4,67 +4,82 @@ form(ng-submit="modal.submit()")
   .modal-header
     button.close(type="button" ng-click="modal.$dismiss()") &times;
     h4.modal-title
-      span(ng-if="modal.isNew") Add to rack {{ modal.rack.name }}
-      span(ng-if="!modal.isNew") Edit slot
+      span(ng-if="modal.isNew") {{ 'datacenter.slot.TITLE_ADD' | translate:{name: modal.rack.name} }}
+      span(ng-if="!modal.isNew" translate="datacenter.slot.TITLE_EDIT")
       small.text-muted(ng-if="modal.rangeLabel()")  · {{ modal.rangeLabel() }}
 
   .modal-body.form-horizontal
     .alert.alert-danger(ng-if="modal.error" ng-bind="modal.error")
 
-    +select("Type", "slot-type")(
+    +select("datacenter.slot.TYPE", "slot-type")(
       ng-model="modal.input.type"
       ng-change="modal.onTypeChange()"
-      ng-options="type as modal.typeLabels[type] for type in modal.types"
+      ng-options="type as (type | dcimType) for type in modal.types"
+      ng-disabled="modal.hiddenDevice"
     )
 
-    div(ng-if="modal.input.type === 'server'")
-      +label("Server")
+    .form-group(ng-if="modal.hiddenDevice")
+      .col-md-9.col-md-offset-3.col-sm-10.col-sm-offset-2
+        p.form-control-static.text-muted
+          | {{ 'datacenter.slot.HIDDEN_DEVICE' | translate:{type: (modal.hiddenDevice.type | dcimType)} }}
+
+    div(ng-if="!modal.hiddenDevice && modal.input.type === 'server' && modal.linkable()")
+      +label("datacenter.slot.SERVER")
         +input-with-btn("fa fa-times-circle")(ng-click="modal.selects.server.clear()")
-          +ui-select("modal.selects.server")(on-select="modal.onDeviceChange('server')")
-            ui-select-match(placeholder="Search servers (optional)")
+          +ui-select("modal.selects.server")
+            ui-select-match(placeholder="{{ 'datacenter.slot.SERVER_PLACEHOLDER' | translate }}")
               span(ng-bind="$select.selected.nickname || $select.selected.name")
             +ui-select-choices("modal.selects.server")
               span(ng-bind-html="(choice.nickname || choice.name) | highlight: $select.search")
               small.text-muted(ng-if="choice.srv_id")  &lt;{{ choice.srv_id }}&gt;
 
-    div(ng-if="modal.input.type === 'switch'")
-      +label("Switch")
+    div(ng-if="!modal.hiddenDevice && modal.input.type === 'switch' && modal.linkable()")
+      +label("datacenter.slot.SWITCH")
         +input-with-btn("fa fa-times-circle")(ng-click="modal.selects.switch.clear()")
-          +ui-select("modal.selects.switch")(on-select="modal.onDeviceChange('switch')")
-            ui-select-match(placeholder="Search switches (optional)")
+          +ui-select("modal.selects.switch")
+            ui-select-match(placeholder="{{ 'datacenter.slot.SWITCH_PLACEHOLDER' | translate }}")
               span(ng-bind="$select.selected.name")
             +ui-select-choices("modal.selects.switch")
               span(ng-bind-html="choice.name | highlight: $select.search")
 
-    +field("Label", "slot-name")(ng-model="modal.input.name" required maxlength="255")
+    +field("datacenter.slot.LABEL", "slot-name")(ng-model="modal.input.name" required)
 
-    +select("Depth", "slot-depth")(ng-model="modal.input.depth")
-      option(value="half") Half depth
-      option(value="full") Full depth
+    +select("datacenter.slot.DEPTH", "slot-depth")(ng-model="modal.input.depth")
+      option(value="half" translate="datacenter.depth.LABEL_half")
+      option(value="full" translate="datacenter.depth.LABEL_full")
 
-    +select("Face", "slot-face")(ng-model="modal.input.face")
-      option(value="front") Front
-      option(value="back") Rear
+    +select("datacenter.slot.FACE", "slot-face")(ng-model="modal.input.face")
+      option(value="front" translate="datacenter.face.LABEL_front")
+      option(value="back" translate="datacenter.face.LABEL_back")
 
-    +field("Bottom U", "slot-u")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.u" required)
-    +field("Height (U)", "slot-size")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.size" required)
-    +field("Power draw (W)", "slot-power")(type="number" min="0" ng-model="modal.input.power_watts" placeholder="Optional")
+    +field("datacenter.slot.U", "slot-u")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.u" required)
+    +field("datacenter.slot.SIZE", "slot-size")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.size" required)
+    +field("datacenter.slot.POWER", "slot-power")(
+      type="number"
+      min="0"
+      ng-model="modal.input.power_watts"
+      placeholder="{{ 'datacenter.slot.POWER_PLACEHOLDER' | translate }}"
+    )
 
     .form-group
       .col-md-9.col-md-offset-3.col-sm-10.col-sm-offset-2
-        +checkbox("Pending (not installed yet)", "slot-pending")(
+        +checkbox("datacenter.slot.PENDING", "slot-pending")(
           ng-model="modal.input.pending"
           ng-disabled="modal.input.type === 'reservation'"
         )
     div(ng-if="modal.input.pending")
-      +field("Expected on", "slot-expected")(type="date" ng-model="modal.input.expected_on")
-      +field("Reference", "slot-reference")(ng-model="modal.input.reference" placeholder="e.g. PO or ticket number")
+      +field("datacenter.slot.EXPECTED", "slot-expected")(type="date" ng-model="modal.input.expected_on")
+      +field("datacenter.slot.REFERENCE", "slot-reference")(
+        ng-model="modal.input.reference"
+        placeholder="{{ 'datacenter.slot.REFERENCE_PLACEHOLDER' | translate }}"
+      )
 
   .modal-footer
     button.btn.btn-danger.pull-left(
       type="button"
       ng-if="!modal.isNew"
       ng-click="modal.remove()"
-    ) Remove from rack
-    button.btn.btn-default(type="button" ng-click="modal.$dismiss()") Cancel
-    button.btn.btn-primary(type="submit") Save
+      translate="datacenter.slot.REMOVE"
+    )
+    button.btn.btn-default(type="button" ng-click="modal.$dismiss()" translate="datacenter.slot.CANCEL")
+    button.btn.btn-primary(type="submit" translate="datacenter.slot.SAVE")

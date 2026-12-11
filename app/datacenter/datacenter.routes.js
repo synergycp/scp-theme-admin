@@ -60,6 +60,12 @@
         reloadOnSearch: false,
         templateUrl: helper.basepath('datacenter/pending/pending.html'),
       })
+      .state('app.datacenter.import', {
+        url: '/import',
+        title: 'Import',
+        controller: 'DcimImportCtrl as vm',
+        templateUrl: helper.basepath('datacenter/import/import.html'),
+      })
       .state('app.datacenter.rack.edit', {
         url: '/:id/edit',
         title: 'Edit Rack',

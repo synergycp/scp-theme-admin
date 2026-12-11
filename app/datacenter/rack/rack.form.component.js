@@ -28,19 +28,22 @@
   /**
    * @ngInject
    */
-  function RackFormCtrl(_, Api, $rootScope) {
+  function RackFormCtrl(_, Api, DcimOptions, $rootScope) {
     var rackForm = this;
 
     rackForm.input = _.clone(INPUTS);
     rackForm.$onInit = init;
 
     function init() {
+      DcimOptions.get().then(function (options) {
+        rackForm.maxUnits = options.max_units;
+      });
       rackForm.form.getData = getData;
       _.assign(rackForm.input, _.pick(rackForm.form.input, 'datacenter_id'));
 
       // The edit page has no list of datacenters to pass in.
       if (!rackForm.datacenters) {
-        Api.all('datacenter').getList({per_page: 500}).then(function (items) {
+        Api.all('datacenter').getList({showall: 1}).then(function (items) {
           rackForm.datacenters = items;
         });
       }

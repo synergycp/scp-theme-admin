@@ -21,7 +21,7 @@ include /resources/angle/pug/mixins/form
 +field("datacenter.rack.form.units.LABEL", "units")(
   type="number"
   min="1"
-  max="60"
+  max="{{ rackForm.maxUnits }}"
   step="1"
   ng-model="rackForm.input.units"
 )

@@ -104,5 +104,156 @@
       },
       "SUBMIT": "Save"
     }
+  },
+  "type": {
+    "server": "Server",
+    "switch": "Switch",
+    "patch": "Patch panel",
+    "fiber": "Fiber panel",
+    "pdu": "PDU",
+    "ups": "UPS",
+    "kvm": "KVM",
+    "storage": "Storage",
+    "shelf": "Shelf",
+    "drawer": "Drawer",
+    "blank": "Blank",
+    "reservation": "Reservation"
+  },
+  "depth": {
+    "half": "half",
+    "full": "full",
+    "LABEL_half": "Half depth",
+    "LABEL_full": "Full depth"
+  },
+  "face": {
+    "front": "front",
+    "back": "rear",
+    "LABEL_front": "Front",
+    "LABEL_back": "Rear"
+  },
+  "ERROR_OUT_OF_BOUNDS": "Must fit between U1 and U{{units}}.",
+  "ERROR_OVERLAPS": "Overlaps {{name}} ({{range}}, {{depth}} depth, {{face}}).",
+  "elevation": {
+    "TITLE": "Rack {{name}}",
+    "ROW": "Row {{row}}",
+    "EDIT_RACK": "Edit rack",
+    "PENDING_RACK": "Pending rack",
+    "FRONT": "Front",
+    "RULER": "U · F | R",
+    "REAR": "Rear",
+    "HELP": "Drag across empty U's to add equipment. Hover an item and click the pencil to edit it. Click a linked server or switch to open it.",
+    "NO_ACCESS": "{{type}} (no access)",
+    "GHOST": "{{face}} half: {{name}} · free",
+    "PENDING": "pending",
+    "EXPECTED": "expected {{date}}",
+    "CLICK_TO_MANAGE": "click to manage",
+    "SAVE_FAILED": "Could not save the rack.",
+    "details": {
+      "TITLE": "Rack Details",
+      "DATACENTER": "Datacenter",
+      "ROW": "Row",
+      "HEIGHT": "Height",
+      "U_USED": "U used",
+      "U_PENDING": "{{u}}U pending",
+      "SERVERS": "Servers",
+      "SWITCHES": "Switches",
+      "POWER": "Power"
+    },
+    "height": {
+      "TITLE": "Rack Height",
+      "APPLY": "Apply"
+    },
+    "status": {
+      "TITLE": "Rack Status",
+      "SAVE": "Save status",
+      "MARK_INSTALLED": "Mark rack installed",
+      "INSTALLED": "Rack marked installed."
+    }
+  },
+  "slot": {
+    "TITLE_ADD": "Add to rack {{name}}",
+    "TITLE_EDIT": "Edit slot",
+    "TYPE": "Type",
+    "SERVER": "Server",
+    "SERVER_PLACEHOLDER": "Search servers (optional)",
+    "SWITCH": "Switch",
+    "SWITCH_PLACEHOLDER": "Search switches (optional)",
+    "HIDDEN_DEVICE": "Linked to a {{type}} you cannot view. It stays linked.",
+    "LABEL": "Label",
+    "DEPTH": "Depth",
+    "FACE": "Face",
+    "U": "Bottom U",
+    "SIZE": "Height (U)",
+    "POWER": "Power draw (W)",
+    "POWER_PLACEHOLDER": "Optional",
+    "PENDING": "Pending (not installed yet)",
+    "EXPECTED": "Expected on",
+    "REFERENCE": "Reference",
+    "REFERENCE_PLACEHOLDER": "e.g. PO or ticket number",
+    "REMOVE": "Remove from rack",
+    "CANCEL": "Cancel",
+    "SAVE": "Save",
+    "SAVE_FAILED": "Could not save this slot."
+  },
+  "suggestions": {
+    "TITLE": "Suggestions",
+    "TEXT": "{{count}} server(s) cabled to {{switch}}, probably in this rack.",
+    "PLACE": "Place"
+  },
+  "pending": {
+    "TITLE": "Pending",
+    "EMPTY": "Nothing pending. Racks and rack items marked pending show up here.",
+    "COUNT": "{{count}} pending",
+    "heading": {
+      "WHAT": "What",
+      "RACK": "Rack",
+      "POSITION": "Position",
+      "DEVICE": "Device",
+      "EXPECTED": "Expected",
+      "REFERENCE": "Reference"
+    },
+    "RACK": "Rack",
+    "WHOLE_RACK": "whole rack",
+    "NO_DATE": "no date",
+    "TODAY": "today",
+    "IN_DAYS": "in {{days}}d",
+    "OVERDUE_DAYS": "overdue {{days}}d",
+    "SHOW": "Show in rack",
+    "EDIT": "Edit",
+    "MARK_INSTALLED": "Mark installed",
+    "INSTALLED": "{{name}} marked installed."
+  },
+  "location": {
+    "TITLE": "Location",
+    "NOT_PLACED": "Not placed in a rack yet.",
+    "GO_TO_RACKS": "Go to Racks",
+    "RACK": "Rack",
+    "MOUNTED": "Mounted",
+    "MOUNTED_VALUE": "{{face}} · {{depth}} depth",
+    "STATUS": "Status",
+    "PENDING": "Pending",
+    "RACK_PENDING": "Rack pending",
+    "EXPECTED": "expected {{date}}",
+    "SHOW": "Show in Rack"
+  },
+  "import": {
+    "TITLE": "Import rack locations",
+    "HELP": "Upload a CSV with one row per mounted item. New datacenters and racks are created; servers and switches are matched by ID, nickname/name or MAC. Nothing is written until every row is valid.",
+    "TEMPLATE": "Download template",
+    "PREVIEW": "Preview",
+    "APPLY": "Apply",
+    "WORKING": "Working…",
+    "RESULT_PREVIEW": "Preview",
+    "RESULT_APPLIED": "Imported",
+    "COUNTS_PREVIEW": "{{dcs}} datacenter(s), {{racks}} rack(s), {{items}} item(s) to create",
+    "COUNTS_APPLIED": "{{dcs}} datacenter(s), {{racks}} rack(s), {{items}} item(s) created",
+    "ERRORS": "{{count}} error(s) — fix the file and preview again",
+    "RACKS": "Racks:",
+    "NEW": "new",
+    "heading": {
+      "LINE": "Line",
+      "STATUS": "Status",
+      "MESSAGES": "Messages"
+    }
   }
 }

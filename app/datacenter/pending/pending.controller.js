@@ -11,13 +11,12 @@
    *
    * @ngInject
    */
-  function DcimPendingCtrl(Api, Permission, SlotModal, Alert, DcimGeometry, DCIM_TYPE_LABELS, $state, $stateParams, $q) {
+  function DcimPendingCtrl(Api, Permission, SlotModal, Alert, DcimGeometry, $translate, $state, $stateParams, $q) {
     var vm = this;
 
     vm.groups = [];
     vm.loaded = false;
     vm.canEdit = false;
-    vm.typeLabels = DCIM_TYPE_LABELS;
     vm.etaLabel = etaLabel;
     vm.where = where;
     vm.show = show;
@@ -48,7 +47,7 @@
 
     function etaLabel(row) {
       if (!row.expected_on) {
-        return 'no date';
+        return $translate.instant('datacenter.pending.NO_DATE');
       }
       var p = row.expected_on.split('-');
       var today = new Date();
@@ -56,16 +55,19 @@
       var days = Math.round((new Date(+p[0], p[1] - 1, +p[2]) - today) / 86400000);
 
       if (days < 0) {
-        return 'overdue ' + (-days) + 'd';
+        return $translate.instant('datacenter.pending.OVERDUE_DAYS', {days: -days});
       }
 
-      return days === 0 ? 'today' : 'in ' + days + 'd';
+      return days === 0
+        ? $translate.instant('datacenter.pending.TODAY')
+        : $translate.instant('datacenter.pending.IN_DAYS', {days: days});
     }
 
     function where(row) {
       return row.kind === 'rack'
-        ? 'whole rack'
-        : DcimGeometry.range(row.u, row.size) + ' · ' + (row.face === 'back' ? 'rear' : 'front') + ' · ' + row.depth;
+        ? $translate.instant('datacenter.pending.WHOLE_RACK')
+        : DcimGeometry.range(row.u, row.size) + ' · ' + $translate.instant('datacenter.face.' + row.face) +
+          ' · ' + $translate.instant('datacenter.depth.' + row.depth);
     }
 
     function show(row) {
@@ -79,7 +81,7 @@
 
       $q.all([
         Api.one('rack/' + row.rack.id).get(),
-        Api.all('rack/' + row.rack.id + '/item').getList({per_page: 200}),
+        Api.all('rack/' + row.rack.id + '/item').getList({showall: 1}),
       ]).then(function (res) {
         var item = _.find(res[1], {id: row.id});
 
@@ -89,7 +91,7 @@
 
     function markInstalled(row) {
       Api.all('pending/' + row.kind + '/' + row.id + '/installed').post({}).then(function () {
-        Alert.success(row.label + ' marked installed.');
+        Alert.success($translate.instant('datacenter.pending.INSTALLED', {name: row.label}));
 
         return load();
       });

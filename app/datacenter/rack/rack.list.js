@@ -54,7 +54,7 @@
     };
 
     // ponytail: plain <select> of every datacenter; switch to Select() search if lists grow past a few hundred.
-    Api.all('datacenter').getList({per_page: 500}).then(function (items) {
+    Api.all('datacenter').getList({showall: 1}).then(function (items) {
       vm.datacenters = items;
     });
     onFilterChange();

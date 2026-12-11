@@ -1,9 +1,6 @@
 (function () {
   'use strict';
 
-  var TYPES = ['server', 'switch', 'patch', 'fiber', 'pdu', 'ups', 'kvm', 'storage', 'shelf', 'drawer', 'blank', 'reservation'];
-  var LINKABLE = ['server', 'switch'];
-
   angular
     .module('app.datacenter')
     .service('SlotModal', SlotModalService)
@@ -39,14 +36,16 @@
   /**
    * @ngInject
    */
-  function SlotModalCtrl(rack, items, item, isNew, Api, Select, DcimGeometry, DCIM_TYPE_LABELS, $uibModalInstance) {
+  function SlotModalCtrl(rack, items, item, isNew, Api, Select, DcimGeometry, DcimOptions, $translate, $uibModalInstance) {
     var modal = this;
     var $items = Api.all('rack/' + rack.id + '/item');
 
     modal.rack = rack;
     modal.isNew = isNew;
-    modal.types = TYPES;
-    modal.typeLabels = DCIM_TYPE_LABELS;
+    modal.types = [];
+    modal.linkableTypes = [];
+    // A server the admin cannot view stays linked: `device` is left out of the PATCH.
+    modal.hiddenDevice = !isNew && item.device && item.device.hidden ? item.device : null;
     modal.error = null;
     modal.input = {
       type: item.type || 'server',
@@ -66,10 +65,14 @@
       'switch': Select('switch'),
     };
 
+    DcimOptions.get().then(function (options) {
+      modal.types = options.types;
+      modal.linkableTypes = options.linkable;
+    });
+
     modal.linkable = linkable;
     modal.rangeLabel = rangeLabel;
     modal.onTypeChange = onTypeChange;
-    modal.onDeviceChange = onDeviceChange;
     modal.submit = submit;
     modal.remove = remove;
 
@@ -78,25 +81,18 @@
     }
 
     function linkable() {
-      return LINKABLE.indexOf(modal.input.type) !== -1;
+      return modal.linkableTypes.indexOf(modal.input.type) !== -1;
     }
 
     function rangeLabel() {
       return modal.input.u && modal.input.size
-        ? DcimGeometry.range(+modal.input.u, +modal.input.size) + ' · ' + (modal.input.face === 'back' ? 'rear' : 'front')
+        ? DcimGeometry.range(+modal.input.u, +modal.input.size) + ' · ' + $translate.instant('datacenter.face.' + modal.input.face)
         : '';
     }
 
     function onTypeChange() {
       if (modal.input.type === 'reservation') {
         modal.input.pending = true;
-      }
-    }
-
-    function onDeviceChange(type) {
-      var selected = modal.selects[type].selected;
-      if (selected && !modal.input.name) {
-        modal.input.name = selected.nickname || selected.name || '';
       }
     }
 
@@ -120,7 +116,9 @@
         : null;
       data.reference = data.pending ? data.reference || null : null;
       data.power_watts = data.power_watts === '' ? null : data.power_watts;
-      data.device = selectedDevice();
+      if (!modal.hiddenDevice) {
+        data.device = selectedDevice();
+      }
 
       return data;
     }
@@ -134,15 +132,19 @@
       modal.error = null;
 
       if (!data.u || !data.size || data.u < 1 || data.u + data.size - 1 > rack.units) {
-        modal.error = 'Must fit between U1 and U' + rack.units + '.';
+        modal.error = $translate.instant('datacenter.ERROR_OUT_OF_BOUNDS', {units: rack.units});
 
         return;
       }
 
       var other = DcimGeometry.conflict(_.assign({id: item.id}, data), items);
       if (other) {
-        modal.error = 'Overlaps ' + other.name + ' (' + DcimGeometry.range(other.u, other.size) + ', ' +
-          other.depth + ' depth, ' + (other.face === 'back' ? 'rear' : 'front') + ').';
+        modal.error = $translate.instant('datacenter.ERROR_OVERLAPS', {
+          name: other.name,
+          range: DcimGeometry.range(other.u, other.size),
+          depth: $translate.instant('datacenter.depth.' + other.depth),
+          face: $translate.instant('datacenter.face.' + other.face),
+        });
 
         return;
       }
@@ -159,7 +161,7 @@
 
     function showError(response) {
       var messages = ((response || {}).data || {}).messages || [];
-      modal.error = messages.length ? messages[0].text : 'Could not save this slot.';
+      modal.error = messages.length ? messages[0].text : $translate.instant('datacenter.slot.SAVE_FAILED');
     }
   }
 })();

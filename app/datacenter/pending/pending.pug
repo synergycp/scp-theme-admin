@@ -1,33 +1,33 @@
-.content-heading Pending
+.content-heading(translate="datacenter.pending.TITLE")
 
-p.text-muted(ng-if="vm.loaded && !vm.groups.length") Nothing pending. Racks and rack items marked pending show up here.
+p.text-muted(ng-if="vm.loaded && !vm.groups.length" translate="datacenter.pending.EMPTY")
 
 .panel.panel-default(ng-repeat="group in vm.groups")
   .panel-heading
     h3.panel-title
       | {{ group.name }}
-      small.text-muted  · {{ group.rows.length }} pending
+      small.text-muted  · {{ 'datacenter.pending.COUNT' | translate:{count: group.rows.length} }}
   table.table.table-striped.table-hover
     thead
       tr
-        th What
-        th Rack
-        th Position
-        th Device
-        th Expected
-        th Reference
+        th(translate="datacenter.pending.heading.WHAT")
+        th(translate="datacenter.pending.heading.RACK")
+        th(translate="datacenter.pending.heading.POSITION")
+        th(translate="datacenter.pending.heading.DEVICE")
+        th(translate="datacenter.pending.heading.EXPECTED")
+        th(translate="datacenter.pending.heading.REFERENCE")
         th
     tbody
       tr(ng-repeat="row in group.rows")
         td
           strong(ng-bind="row.label")
-          div: small.text-muted(ng-bind="row.kind === 'rack' ? 'Rack' : vm.typeLabels[row.type]")
+          div: small.text-muted(ng-bind="row.kind === 'rack' ? ('datacenter.pending.RACK' | translate) : (row.type | dcimType)")
         td
           | {{ row.rack.name }}
-          small.text-muted(ng-if="row.rack.row")  · Row {{ row.rack.row }}
+          small.text-muted(ng-if="row.rack.row")  · {{ 'datacenter.elevation.ROW' | translate:{row: row.rack.row} }}
         td(ng-bind="vm.where(row)")
         td
-          span(ng-if="row.device && row.device.hidden") {{ vm.typeLabels[row.device.type] }} (no access)
+          span(ng-if="row.device && row.device.hidden") {{ 'datacenter.elevation.NO_ACCESS' | translate:{type: (row.device.type | dcimType)} }}
           span(ng-if="row.device && !row.device.hidden" ng-bind="row.device.name")
           span.text-muted(ng-if="!row.device") —
         td
@@ -37,10 +37,11 @@ p.text-muted(ng-if="vm.loaded && !vm.groups.length") Nothing pending. Racks and 
         td(ng-bind="row.reference || '—'")
         td.text-right.text-nowrap
           .btn-group.btn-group-sm
-            button.btn.btn-default(type="button" ng-click="vm.show(row)") Show in rack
-            button.btn.btn-default(type="button" ng-if="vm.canEdit" ng-click="vm.edit(row)") Edit
+            button.btn.btn-default(type="button" ng-click="vm.show(row)" translate="datacenter.pending.SHOW")
+            button.btn.btn-default(type="button" ng-if="vm.canEdit" ng-click="vm.edit(row)" translate="datacenter.pending.EDIT")
             button.btn.btn-success(
               type="button"
               ng-if="vm.canEdit && row.type !== 'reservation'"
               ng-click="vm.markInstalled(row)"
-            ) Mark installed
+              translate="datacenter.pending.MARK_INSTALLED"
+            )

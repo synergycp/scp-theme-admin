@@ -11,7 +11,7 @@
    *
    * @ngInject
    */
-  function RackViewCtrl(Api, Permission, SlotModal, Alert, $state, $stateParams, $timeout, $element) {
+  function RackViewCtrl(Api, Permission, SlotModal, DcimOptions, Alert, $translate, $state, $stateParams, $timeout, $element) {
     var vm = this;
     var rackId = $stateParams.id;
 
@@ -19,6 +19,7 @@
     vm.items = [];
     vm.highlight = $stateParams.hl ? +$stateParams.hl : null;
     vm.canEdit = false;
+    vm.maxUnits = null;
     vm.refresh = 0;
     vm.height = {units: null, error: null};
     vm.status = {input: {}, error: null};
@@ -34,6 +35,9 @@
     Permission.map().then(function (map) {
       vm.canEdit = !!_.get(map, 'datacenter.racks.write');
     });
+    DcimOptions.get().then(function (options) {
+      vm.maxUnits = options.max_units;
+    });
     load().then(scrollToHighlight);
 
     function load() {
@@ -46,7 +50,7 @@
           reference: rack.reference || '',
         };
 
-        return Api.all('rack/' + rackId + '/item').getList({per_page: 200});
+        return Api.all('rack/' + rackId + '/item').getList({showall: 1});
       }).then(function (items) {
         vm.items = items;
         vm.refresh++;
@@ -85,7 +89,6 @@
     function place(row) {
       SlotModal.open(vm.rack, vm.items, {
         type: 'server',
-        name: row.server.nickname || '',
         size: 1,
         depth: 'half',
         face: 'front',
@@ -100,7 +103,7 @@
     function messageOf(response) {
       var messages = ((response || {}).data || {}).messages || [];
 
-      return messages.length ? messages[0].text : 'Could not save the rack.';
+      return messages.length ? messages[0].text : $translate.instant('datacenter.elevation.SAVE_FAILED');
     }
 
     function applyHeight() {
@@ -130,7 +133,7 @@
 
     function markInstalled() {
       Api.all('pending/rack/' + rackId + '/installed').post({}).then(function () {
-        Alert.success('Rack marked installed.');
+        Alert.success($translate.instant('datacenter.elevation.status.INSTALLED'));
 
         return load();
       });

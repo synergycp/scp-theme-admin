@@ -18,8 +18,12 @@
    *
    * @ngInject
    */
-  function DcimLocationPanelCtrl(DcimGeometry) {
+  function DcimLocationPanelCtrl(DcimGeometry, $translateModuleLoader, $translate) {
     var loc = this;
+
+    // Manage Server / Manage Switch states don't resolve lang:datacenter.
+    $translateModuleLoader.addPart('datacenter');
+    $translate.refresh();
 
     loc.range = function () {
       var item = loc.location.item;

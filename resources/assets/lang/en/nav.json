@@ -9,6 +9,11 @@
     "GROUPS": "IP Groups",
     "POOLS": "IP Pools"
   },
+  "datacenter": {
+    "TITLE": "Datacenter",
+    "DATACENTERS": "Datacenters",
+    "RACKS": "Racks"
+  },
   "pxe": {
     "TITLE": "OS Reloads"
   },

@@ -1,0 +1,108 @@
+{
+  "dc": {
+    "list": {
+      "TITLE": "Datacenters",
+      "heading": {
+        "NAME": "Name",
+        "CITY": "City",
+        "RACKS": "Racks",
+        "SERVERS": "Servers Placed",
+        "U_USED": "U Used",
+        "PENDING": "Pending U",
+        "ACTIONS": "Actions"
+      }
+    },
+    "modal": {
+      "delete": {
+        "TITLE": "Delete Datacenters",
+        "SUBMIT": "Delete",
+        "CANCEL": "Cancel",
+        "BODY": "Click \"Delete\" to permanently delete these Datacenters. Datacenters that still have racks are not deleted:"
+      }
+    },
+    "form": {
+      "title": {
+        "CREATE": "Create Datacenter",
+        "EDIT": "Edit Datacenter: {{name}}"
+      },
+      "name": {
+        "LABEL": "Name",
+        "PLACEHOLDER": "e.g. ASH1"
+      },
+      "city": {
+        "LABEL": "City",
+        "PLACEHOLDER": "e.g. Ashburn, VA"
+      },
+      "address": {
+        "LABEL": "Address",
+        "PLACEHOLDER": "Optional street address"
+      },
+      "SUBMIT": "Save"
+    }
+  },
+  "rack": {
+    "PENDING": "Pending",
+    "list": {
+      "TITLE": "Racks",
+      "filter": {
+        "DATACENTER": "Datacenter",
+        "ALL": "All datacenters"
+      },
+      "heading": {
+        "NAME": "Name",
+        "DATACENTER": "Datacenter",
+        "ROW": "Row",
+        "HEIGHT": "Height",
+        "U_USED": "U Used",
+        "SERVERS": "Servers",
+        "SWITCHES": "Switches",
+        "PENDING": "Pending U",
+        "ACTIONS": "Actions"
+      }
+    },
+    "modal": {
+      "delete": {
+        "TITLE": "Delete Racks",
+        "SUBMIT": "Delete",
+        "CANCEL": "Cancel",
+        "BODY": "Click \"Delete\" to permanently delete these Racks. Racks that still have equipment are not deleted:"
+      }
+    },
+    "form": {
+      "title": {
+        "CREATE": "Create Rack",
+        "EDIT": "Edit Rack: {{name}}"
+      },
+      "datacenter": {
+        "LABEL": "Datacenter",
+        "PLACEHOLDER": "Choose a datacenter"
+      },
+      "name": {
+        "LABEL": "Name",
+        "PLACEHOLDER": "e.g. A-01"
+      },
+      "row": {
+        "LABEL": "Row",
+        "PLACEHOLDER": "Optional, e.g. A"
+      },
+      "units": {
+        "LABEL": "Height (U)"
+      },
+      "power": {
+        "LABEL": "Power Budget (W)",
+        "PLACEHOLDER": "Optional"
+      },
+      "pending": {
+        "LABEL": "Pending (not installed yet)"
+      },
+      "expected_on": {
+        "LABEL": "Expected On"
+      },
+      "reference": {
+        "LABEL": "Reference",
+        "PLACEHOLDER": "e.g. PO or ticket number"
+      },
+      "SUBMIT": "Save"
+    }
+  }
+}

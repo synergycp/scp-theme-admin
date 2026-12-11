@@ -1,0 +1,40 @@
+extends /resources/angle/pug/table-checkable
+
+block headings
+  th.sortable
+    span(translate="datacenter.rack.list.heading.NAME")
+    sort(col="name")
+  th(translate="datacenter.rack.list.heading.DATACENTER")
+  th(translate="datacenter.rack.list.heading.ROW")
+  th(translate="datacenter.rack.list.heading.HEIGHT")
+  th(translate="datacenter.rack.list.heading.U_USED")
+  th(translate="datacenter.rack.list.heading.SERVERS")
+  th(translate="datacenter.rack.list.heading.SWITCHES")
+  th(translate="datacenter.rack.list.heading.PENDING")
+  th(translate="datacenter.rack.list.heading.ACTIONS")
+
+block columns
+  td
+    a(ui-sref="app.datacenter.rack.edit({id: row.id})" ng-bind="row.name")
+    span.label.label-warning.ml-sm(
+      ng-if="row.pending"
+      translate="datacenter.rack.PENDING"
+    )
+  td(ng-bind="row.datacenter.name")
+  td(ng-bind="row.row || '—'")
+  td {{ row.units }}U
+  td(style="min-width: 140px")
+    .progress.progress-xs.mb0
+      .progress-bar.progress-bar-info(
+        ng-style="{width: (100 * row.stats.used / row.units) + '%'}"
+      )
+    small {{ row.stats.used }} / {{ row.units }}
+  td(ng-bind="row.stats.servers")
+  td(ng-bind="row.stats.switches")
+  td(ng-bind="row.stats.pending")
+  td
+    .btn-group.btn-group-xs
+      a.btn.btn-default(
+        ui-sref="app.datacenter.rack.edit({id: row.id})"
+        translate="app.action.EDIT"
+      )

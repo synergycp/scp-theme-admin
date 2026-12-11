@@ -1,0 +1,30 @@
+extends /resources/angle/pug/list-page
+include /resources/angle/pug/mixins/list
+
+block list
+  list.panel.panel-default(list="vm.list")
+    list-header(text="datacenter.dc.list.TITLE")
+      a.btn.btn-default(ng-click="vm.list.scrollToAnchor('datacenter-create-form')")
+        i.fa.fa-plus
+      a.btn.btn-default(ng-click="vm.list.refresh.now()")
+        i.fa.fa-refresh
+    datacenter-table.border-top-table.scrollable-block
+    list-footer
+
+block bottom-left
+  .panel.panel-default#datacenter-create-form
+    .panel-heading
+      h3.panel-title(translate="datacenter.dc.form.title.CREATE")
+    .panel-body.form-horizontal
+      datacenter-form(form="vm.create")
+      button.btn.btn-primary.pull-right(
+        ng-click="vm.create.submit()"
+        translate="datacenter.dc.form.SUBMIT"
+      )
+
+block bottom-right
+  logs(
+    heading="Datacenter Logs"
+    filter="vm.logs.filter"
+    listen-to="vm.list"
+  )

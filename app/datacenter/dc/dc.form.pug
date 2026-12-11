@@ -1,0 +1,18 @@
+doctype html
+include /resources/angle/pug/mixins/form
+
++field("datacenter.dc.form.name.LABEL", "name")(
+  placeholder="{{ 'datacenter.dc.form.name.PLACEHOLDER' | translate }}"
+  ng-model="dcForm.input.name"
+  maxlength="32"
+)
+
++field("datacenter.dc.form.city.LABEL", "city")(
+  placeholder="{{ 'datacenter.dc.form.city.PLACEHOLDER' | translate }}"
+  ng-model="dcForm.input.city"
+)
+
++field("datacenter.dc.form.address.LABEL", "address")(
+  placeholder="{{ 'datacenter.dc.form.address.PLACEHOLDER' | translate }}"
+  ng-model="dcForm.input.address"
+)

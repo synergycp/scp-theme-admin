@@ -8,6 +8,7 @@
       'app.user',
       'app.pxe',
       'app.network',
+      'app.datacenter',
       'app.hardware',
       'app.permission',
       'app.system',

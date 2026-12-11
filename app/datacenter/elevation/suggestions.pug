@@ -1,0 +1,17 @@
+.panel.panel-default(ng-if="sug.groups.length")
+  .panel-heading
+    h3.panel-title Suggestions
+  .panel-body
+    div(ng-repeat="group in sug.groups")
+      p
+        strong {{ group.servers.length }} server{{ group.servers.length === 1 ? '' : 's' }}
+        |  {{ group.servers.length === 1 ? 'is' : 'are' }} cabled to
+        strong  {{ group.switch.name }}
+        |  and {{ group.servers.length === 1 ? 'is' : 'are' }} probably in this rack.
+      table.table.table-condensed
+        tr(ng-repeat="row in group.servers")
+          td
+            a(ui-sref="app.hardware.server.view.manage({id: row.server.id})" ng-bind="row.server.nickname || ('#' + row.server.id)")
+          td.text-muted(ng-bind="row.switch_port")
+          td.text-right(ng-if="sug.canEdit")
+            button.btn.btn-default.btn-xs(type="button" ng-click="sug.onPlace({row: row})") Place

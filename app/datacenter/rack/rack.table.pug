@@ -15,7 +15,7 @@ block headings
 
 block columns
   td
-    a(ui-sref="app.datacenter.rack.edit({id: row.id})" ng-bind="row.name")
+    a(ui-sref="app.datacenter.rack.view({id: row.id})" ng-bind="row.name")
     span.label.label-warning.ml-sm(
       ng-if="row.pending"
       translate="datacenter.rack.PENDING"
@@ -34,6 +34,7 @@ block columns
   td(ng-bind="row.stats.pending")
   td
     .btn-group.btn-group-xs
+      a.btn.btn-default(ui-sref="app.datacenter.rack.view({id: row.id})") view
       a.btn.btn-default(
         ui-sref="app.datacenter.rack.edit({id: row.id})"
         translate="app.action.EDIT"

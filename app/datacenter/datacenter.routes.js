@@ -46,7 +46,13 @@
         reloadOnSearch: false,
         templateUrl: helper.basepath('datacenter/rack/rack.index.html'),
       })
-      // app.datacenter.rack.view (/:id, elevation) arrives with BMD-426.
+      .state('app.datacenter.rack.view', {
+        url: '/:id?hl',
+        title: 'Rack',
+        controller: 'RackViewCtrl as vm',
+        reloadOnSearch: false,
+        templateUrl: helper.basepath('datacenter/elevation/elevation.html'),
+      })
       .state('app.datacenter.rack.edit', {
         url: '/:id/edit',
         title: 'Edit Rack',

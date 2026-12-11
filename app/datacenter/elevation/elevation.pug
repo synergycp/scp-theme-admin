@@ -1,0 +1,117 @@
+//- ponytail: styles live here (only this page uses them) instead of the theme sass build.
+style.
+  .dcim-stage { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; padding: 15px; }
+  .dcim-stage h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #909FA7; margin: 0 0 6px; }
+  .dcim-stage { --dcim-rack-bg: #eceff1; --dcim-rail: #cfd8dc; --dcim-hole: #90a4ae; --dcim-select: #2196F3; --dcim-highlight: #FF9800;
+    --dcim-server: #3F51B5; --dcim-switch: #009688; --dcim-fiber: #F57C00; --dcim-patch: #8D6E63; --dcim-pdu: #F44336; --dcim-ups: #673AB7;
+    --dcim-kvm: #607D8B; --dcim-storage: #2196F3; --dcim-shelf: #90A4AE; --dcim-drawer: #A1887F; --dcim-blank: #78909C; --dcim-reservation: #E91E63; }
+  .dcim-elev { display: block; user-select: none; cursor: crosshair; }
+  .dcim-elev .item { cursor: pointer; }
+  .dcim-elev .item text { fill: #fff; font-size: 11px; pointer-events: none; }
+  .dcim-elev .item .it-name { font-weight: 700; font-size: 12px; }
+  .dcim-elev .item .it-sub, .dcim-elev .item .it-meta { opacity: .85; }
+  .dcim-elev .item.pending .body { fill-opacity: .55; stroke-dasharray: 4 3; stroke-width: 1.5; }
+  .dcim-elev .item:hover .body { filter: brightness(1.12); }
+  .dcim-elev .item.hl .body { stroke: var(--dcim-highlight); stroke-width: 3; animation: dcim-pulse 1.2s ease-in-out 3; }
+  .dcim-elev .it-edit { opacity: 0; cursor: pointer; }
+  .dcim-elev .item:hover .it-edit { opacity: 1; }
+  .dcim-elev .it-edit circle { fill: #fff; }
+  .dcim-elev .it-edit path { fill: #3a3f51; }
+  .dcim-elev .ghost text { fill: #90a4ae; font-size: 10px; }
+  .dcim-elev .drag-label { font-size: 11px; font-weight: 700; fill: #233141; }
+  .dcim-ruler text.u { font-size: 9px; fill: #b0bec5; }
+  .dcim-ruler text.u.maj { fill: #656565; font-weight: 700; }
+  @keyframes dcim-pulse { 50% { stroke-width: 6; } }
+
+.row(ng-if="vm.rack")
+  .col-lg-8
+    .panel.panel-default
+      .panel-heading.clearfix
+        h3.panel-title
+          a.btn.btn-default.btn-xs.pull-right(ui-sref="app.datacenter.rack.edit({id: vm.rack.id})" ng-if="vm.canEdit") Edit rack
+          | Rack {{ vm.rack.name }}
+          small.text-muted  · {{ vm.rack.datacenter.name }}{{ vm.rack.row ? ' · Row ' + vm.rack.row : '' }} · {{ vm.rack.units }}U
+          span.label.label-warning.ml-sm(ng-if="vm.rack.pending") Pending rack
+      .dcim-stage
+        div
+          h4 Front
+          dcim-elevation-face(
+            rack="vm.rack" items="vm.items" face="front" highlight="vm.highlight" can-edit="vm.canEdit"
+            on-select-range="vm.selectRange(face, u, size)" on-select-item="vm.selectItem(item)" on-edit-item="vm.editItem(item)"
+          )
+        div
+          h4 U · F | R
+          dcim-elevation-ruler(rack="vm.rack" items="vm.items" highlight="vm.highlight")
+        div
+          h4 Rear
+          dcim-elevation-face(
+            rack="vm.rack" items="vm.items" face="back" highlight="vm.highlight" can-edit="vm.canEdit"
+            on-select-range="vm.selectRange(face, u, size)" on-select-item="vm.selectItem(item)" on-edit-item="vm.editItem(item)"
+          )
+      .panel-footer.text-muted.small(ng-if="vm.canEdit")
+        | Drag across empty U's to add equipment. Hover an item and click the pencil to edit it. Click a linked server or switch to open it.
+
+  .col-lg-4
+    .panel.panel-default
+      .panel-heading
+        h3.panel-title Rack Details
+      table.table.table-condensed
+        tr
+          th Datacenter
+          td
+            a(ui-sref="app.datacenter.rack.list({datacenter: vm.rack.datacenter.id})" ng-bind="vm.rack.datacenter.name")
+        tr
+          th Row
+          td(ng-bind="vm.rack.row || '—'")
+        tr
+          th Height
+          td {{ vm.rack.units }}U
+        tr
+          th U used
+          td
+            .progress.progress-xs.mb0
+              .progress-bar.progress-bar-info(ng-style="{width: (100 * vm.rack.stats.used / vm.rack.units) + '%'}")
+            small {{ vm.rack.stats.used }} / {{ vm.rack.units }}{{ vm.rack.stats.pending ? ' · ' + vm.rack.stats.pending + 'U pending' : '' }}
+        tr
+          th Servers
+          td(ng-bind="vm.rack.stats.servers")
+        tr
+          th Switches
+          td(ng-bind="vm.rack.stats.switches")
+        tr(ng-if="vm.rack.power_budget_watts")
+          th Power
+          td {{ vm.rack.stats.power_used_watts }} / {{ vm.rack.power_budget_watts }} W
+
+    .panel.panel-default(ng-if="vm.canEdit")
+      .panel-heading
+        h3.panel-title Rack Height
+      .panel-body
+        .alert.alert-danger(ng-if="vm.height.error" ng-bind="vm.height.error")
+        .input-group(style="max-width: 220px")
+          input.form-control#rack-height(type="number" min="1" max="60" ng-model="vm.height.units")
+          span.input-group-addon U
+          span.input-group-btn
+            button.btn.btn-primary(type="button" ng-click="vm.applyHeight()") Apply
+        .btn-group.btn-group-xs.mt-sm
+          button.btn.btn-default(type="button" ng-repeat="u in vm.height.presets" ng-click="vm.height.units = u") {{ u }}U
+
+    .panel.panel-default(ng-if="vm.canEdit")
+      .panel-heading
+        h3.panel-title Rack Status
+      .panel-body
+        .alert.alert-danger(ng-if="vm.status.error" ng-bind="vm.status.error")
+        .checkbox
+          label
+            input#rack-pending(type="checkbox" ng-model="vm.status.input.pending")
+            |  Pending (not installed yet)
+        div(ng-if="vm.status.input.pending")
+          .form-group
+            label(for="rack-expected") Expected on
+            input.form-control#rack-expected(type="date" ng-model="vm.status.input.expected_on")
+          .form-group
+            label(for="rack-reference") Reference
+            input.form-control#rack-reference(ng-model="vm.status.input.reference")
+        button.btn.btn-default.btn-sm(type="button" ng-click="vm.saveStatus()") Save status
+        button.btn.btn-success.btn-sm.ml-sm(type="button" ng-if="vm.rack.pending" ng-click="vm.markInstalled()") Mark rack installed
+
+    dcim-rack-suggestions(rack="vm.rack" refresh="vm.refresh" can-edit="vm.canEdit" on-place="vm.place(row)")

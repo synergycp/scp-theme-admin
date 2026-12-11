@@ -1,0 +1,70 @@
+include /resources/angle/pug/mixins/form
+
+form(ng-submit="modal.submit()")
+  .modal-header
+    button.close(type="button" ng-click="modal.$dismiss()") &times;
+    h4.modal-title
+      span(ng-if="modal.isNew") Add to rack {{ modal.rack.name }}
+      span(ng-if="!modal.isNew") Edit slot
+      small.text-muted(ng-if="modal.rangeLabel()")  · {{ modal.rangeLabel() }}
+
+  .modal-body.form-horizontal
+    .alert.alert-danger(ng-if="modal.error" ng-bind="modal.error")
+
+    +select("Type", "slot-type")(
+      ng-model="modal.input.type"
+      ng-change="modal.onTypeChange()"
+      ng-options="type as modal.typeLabels[type] for type in modal.types"
+    )
+
+    div(ng-if="modal.input.type === 'server'")
+      +label("Server")
+        +input-with-btn("fa fa-times-circle")(ng-click="modal.selects.server.clear()")
+          +ui-select("modal.selects.server")(on-select="modal.onDeviceChange('server')")
+            ui-select-match(placeholder="Search servers (optional)")
+              span(ng-bind="$select.selected.nickname || $select.selected.name")
+            +ui-select-choices("modal.selects.server")
+              span(ng-bind-html="(choice.nickname || choice.name) | highlight: $select.search")
+              small.text-muted(ng-if="choice.srv_id")  &lt;{{ choice.srv_id }}&gt;
+
+    div(ng-if="modal.input.type === 'switch'")
+      +label("Switch")
+        +input-with-btn("fa fa-times-circle")(ng-click="modal.selects.switch.clear()")
+          +ui-select("modal.selects.switch")(on-select="modal.onDeviceChange('switch')")
+            ui-select-match(placeholder="Search switches (optional)")
+              span(ng-bind="$select.selected.name")
+            +ui-select-choices("modal.selects.switch")
+              span(ng-bind-html="choice.name | highlight: $select.search")
+
+    +field("Label", "slot-name")(ng-model="modal.input.name" required maxlength="255")
+
+    +select("Depth", "slot-depth")(ng-model="modal.input.depth")
+      option(value="half") Half depth
+      option(value="full") Full depth
+
+    +select("Face", "slot-face")(ng-model="modal.input.face")
+      option(value="front") Front
+      option(value="back") Rear
+
+    +field("Bottom U", "slot-u")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.u" required)
+    +field("Height (U)", "slot-size")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.size" required)
+    +field("Power draw (W)", "slot-power")(type="number" min="0" ng-model="modal.input.power_watts" placeholder="Optional")
+
+    .form-group
+      .col-md-9.col-md-offset-3.col-sm-10.col-sm-offset-2
+        +checkbox("Pending (not installed yet)", "slot-pending")(
+          ng-model="modal.input.pending"
+          ng-disabled="modal.input.type === 'reservation'"
+        )
+    div(ng-if="modal.input.pending")
+      +field("Expected on", "slot-expected")(type="date" ng-model="modal.input.expected_on")
+      +field("Reference", "slot-reference")(ng-model="modal.input.reference" placeholder="e.g. PO or ticket number")
+
+  .modal-footer
+    button.btn.btn-danger.pull-left(
+      type="button"
+      ng-if="!modal.isNew"
+      ng-click="modal.remove()"
+    ) Remove from rack
+    button.btn.btn-default(type="button" ng-click="modal.$dismiss()") Cancel
+    button.btn.btn-primary(type="submit") Save

@@ -213,6 +213,18 @@
       }
     }
   },
+  "datacenter": {
+    "TITLE": "Datacenter",
+    "racks": {
+      "TITLE": "Datacenters & Racks",
+      "read": {
+        "LABEL": "View"
+      },
+      "write": {
+        "LABEL": "Edit"
+      }
+    }
+  },
   "pkg": {
     "TITLE": "Packages"
   },

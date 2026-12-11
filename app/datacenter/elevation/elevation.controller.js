@@ -20,7 +20,7 @@
     vm.highlight = $stateParams.hl ? +$stateParams.hl : null;
     vm.canEdit = false;
     vm.refresh = 0;
-    vm.height = {units: null, error: null, presets: [42, 45, 48, 52]};
+    vm.height = {units: null, error: null};
     vm.status = {input: {}, error: null};
 
     vm.selectItem = selectItem;

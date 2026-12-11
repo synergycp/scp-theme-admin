@@ -92,8 +92,6 @@ style.
           span.input-group-addon U
           span.input-group-btn
             button.btn.btn-primary(type="button" ng-click="vm.applyHeight()") Apply
-        .btn-group.btn-group-xs.mt-sm
-          button.btn.btn-default(type="button" ng-repeat="u in vm.height.presets" ng-click="vm.height.units = u") {{ u }}U
 
     .panel.panel-default(ng-if="vm.canEdit")
       .panel-heading

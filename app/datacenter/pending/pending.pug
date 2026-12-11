@@ -1,0 +1,46 @@
+.content-heading Pending
+
+p.text-muted(ng-if="vm.loaded && !vm.groups.length") Nothing pending. Racks and rack items marked pending show up here.
+
+.panel.panel-default(ng-repeat="group in vm.groups")
+  .panel-heading
+    h3.panel-title
+      | {{ group.name }}
+      small.text-muted  · {{ group.rows.length }} pending
+  table.table.table-striped.table-hover
+    thead
+      tr
+        th What
+        th Rack
+        th Position
+        th Device
+        th Expected
+        th Reference
+        th
+    tbody
+      tr(ng-repeat="row in group.rows")
+        td
+          strong(ng-bind="row.label")
+          div: small.text-muted(ng-bind="row.kind === 'rack' ? 'Rack' : vm.typeLabels[row.type]")
+        td
+          | {{ row.rack.name }}
+          small.text-muted(ng-if="row.rack.row")  · Row {{ row.rack.row }}
+        td(ng-bind="vm.where(row)")
+        td
+          span(ng-if="row.device && row.device.hidden") {{ vm.typeLabels[row.device.type] }} (no access)
+          span(ng-if="row.device && !row.device.hidden" ng-bind="row.device.name")
+          span.text-muted(ng-if="!row.device") —
+        td
+          | {{ row.expected_on || '—' }}
+          div
+            span.label(ng-class="row.overdue ? 'label-danger' : 'label-default'" ng-bind="vm.etaLabel(row)")
+        td(ng-bind="row.reference || '—'")
+        td.text-right.text-nowrap
+          .btn-group.btn-group-sm
+            button.btn.btn-default(type="button" ng-click="vm.show(row)") Show in rack
+            button.btn.btn-default(type="button" ng-if="vm.canEdit" ng-click="vm.edit(row)") Edit
+            button.btn.btn-success(
+              type="button"
+              ng-if="vm.canEdit && row.type !== 'reservation'"
+              ng-click="vm.markInstalled(row)"
+            ) Mark installed

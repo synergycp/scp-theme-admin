@@ -12,7 +12,8 @@
   "datacenter": {
     "TITLE": "Datacenter",
     "DATACENTERS": "Datacenters",
-    "RACKS": "Racks"
+    "RACKS": "Racks",
+    "PENDING": "Pending"
   },
   "pxe": {
     "TITLE": "OS Reloads"

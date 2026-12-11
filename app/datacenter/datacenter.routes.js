@@ -53,6 +53,13 @@
         reloadOnSearch: false,
         templateUrl: helper.basepath('datacenter/elevation/elevation.html'),
       })
+      .state('app.datacenter.pending', {
+        url: '/pending?datacenter',
+        title: 'Pending',
+        controller: 'DcimPendingCtrl as vm',
+        reloadOnSearch: false,
+        templateUrl: helper.basepath('datacenter/pending/pending.html'),
+      })
       .state('app.datacenter.rack.edit', {
         url: '/:id/edit',
         title: 'Edit Rack',

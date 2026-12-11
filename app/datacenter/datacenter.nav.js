@@ -13,6 +13,11 @@
     sref: 'app.datacenter.rack.list',
   };
 
+  var PENDING = {
+    translate: 'nav.datacenter.PENDING',
+    sref: 'app.datacenter.pending',
+  };
+
   /**
    * @ngInject
    */
@@ -39,12 +44,14 @@
       if (_.get(map, 'datacenter.racks.read')) {
         group.item(DATACENTERS);
         group.item(RACKS);
+        group.item(PENDING);
       }
     }
 
     function hide() {
       group.remove(DATACENTERS);
       group.remove(RACKS);
+      group.remove(PENDING);
     }
   }
 })();

@@ -1,0 +1,27 @@
+.panel.panel-default(ng-if="loc.location !== undefined")
+  .panel-heading
+    h3.panel-title Location
+  .panel-body(ng-if="!loc.location")
+    p.text-muted.mb0
+      | Not placed in a rack yet.
+      a.ml-sm(ui-sref="app.datacenter.rack.list") Go to Racks
+  table.table.table-condensed(ng-if="loc.location")
+    tr
+      th Rack
+      td
+        | {{ loc.location.datacenter.name }}
+        span(ng-if="loc.location.rack.row")  / Row {{ loc.location.rack.row }}
+        |  / {{ loc.location.rack.name }} / {{ loc.range() }}
+    tr
+      th Mounted
+      td {{ loc.location.item.face === 'back' ? 'Rear' : 'Front' }} · {{ loc.location.item.depth }} depth
+    tr(ng-if="loc.location.item.pending || loc.location.rack.pending")
+      th Status
+      td
+        span.label.label-warning {{ loc.location.rack.pending ? 'Rack pending' : 'Pending' }}
+        span(ng-if="loc.location.item.expected_on")  expected {{ loc.location.item.expected_on }}
+        span.text-muted(ng-if="loc.location.item.reference")  · {{ loc.location.item.reference }}
+  .panel-footer(ng-if="loc.location")
+    a.btn.btn-default.btn-sm(ui-sref="app.datacenter.rack.view({id: loc.location.rack.id, hl: loc.location.item.id})")
+      i.fa.fa-building
+      |  Show in Rack

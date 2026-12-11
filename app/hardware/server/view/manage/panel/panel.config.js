@@ -22,6 +22,9 @@
         name: 'assignments',
         templateUrl: PANELS + '/panel.assign.html',
       }, {
+        name: 'dcim.location',
+        templateUrl: 'app/datacenter/location/location.panel.html',
+      }, {
         name: 'notes',
         templateUrl: PANELS + '/panel.notes.html',
       }, {

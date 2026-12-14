@@ -17,7 +17,7 @@
   /**
    * @ngInject
    */
-  function PackageVersionCardCtrl(Loader, _, Modal, ApiUpload, Permission) {
+  function PackageVersionCardCtrl(Loader, _, Modal, ApiUpload, PackageUpload) {
     var version = this;
 
     version.loader = Loader();
@@ -30,12 +30,15 @@
       package: null,
     };
     version.canUpload = false;
+    version.uploadTurnedOff = false;
+    version.uploadHelpUrl = PackageUpload.helpUrl;
 
     //////////
 
     function init() {
-      Permission.has("system.package.upload").then(function (can) {
-        version.canUpload = can;
+      PackageUpload.check().then(function (upload) {
+        version.canUpload = upload.can;
+        version.uploadTurnedOff = upload.isTurnedOff;
       });
     }
 

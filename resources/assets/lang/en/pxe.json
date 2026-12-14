@@ -274,6 +274,7 @@
         "list": {
             "TITLE": "Deploy File Servers",
             "HTTPS_PENDING": "HTTPS pending",
+            "SYNC_FAILED": "Sync failed",
             "filter": {
                 "search": {
                     "LABEL": "Search",
@@ -345,8 +346,22 @@
                 },
                 "public_key": {
                     "LABEL": "SSH Public Key"
+                },
+                "host_key": {
+                    "LABEL": "SSH Host Key",
+                    "RECORDED": "Recorded {{date}}",
+                    "NOT_RECORDED": "Not recorded yet. It will be recorded the next time SynergyCP copies files to this file server.",
+                    "CHECKED_BY_PARENT": "Checked by the parent file server, which records it the first time it syncs files to this file server.",
+                    "NOT_CHECKED": "Not checked. Update this file server, and its parent if it has one, to the latest version to have its SSH host key checked.",
+                    "RESET": "Reset SSH host key on save",
+                    "HELP_TEXT": "Files are only copied to this file server after checking this key. If the file server was reinstalled, copying files to it will fail until you reset the key; the new key is recorded on the next connection."
                 }
             }
+        },
+        "sync_error": {
+            "HOST_KEY_MISMATCH": "The parent file server did not sync files to this file server because its SSH host key has changed. If this file server was reinstalled, reset its SSH host key.",
+            "HOST_KEY_NOT_RECORDED": "The parent file server could not save this file server's SSH host key, so it did not sync files to it.",
+            "FAILED": "The parent file server's last sync of files to this file server failed."
         },
         "buttons": {
             "DELETE": "Delete",

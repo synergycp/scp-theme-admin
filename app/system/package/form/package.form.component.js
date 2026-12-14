@@ -21,13 +21,15 @@
   /**
    * @ngInject
    */
-  function PackageFormCtrl(Permission) {
+  function PackageFormCtrl(PackageUpload) {
     var packageForm = this;
 
     packageForm.$onInit = init;
     packageForm.input = _.clone(INPUTS);
     packageForm.package = null;
     packageForm.canUpload = false;
+    packageForm.uploadTurnedOff = false;
+    packageForm.uploadHelpUrl = PackageUpload.helpUrl;
 
     //////////
 
@@ -35,8 +37,9 @@
       packageForm.form.getData = getData;
       fillFormInputs();
 
-      Permission.has("system.package.upload").then(function (can) {
-        packageForm.canUpload = can;
+      PackageUpload.check().then(function (upload) {
+        packageForm.canUpload = upload.can;
+        packageForm.uploadTurnedOff = upload.isTurnedOff;
       });
 
       var listen = packageForm.form.on || function () {};

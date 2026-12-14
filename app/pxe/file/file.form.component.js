@@ -15,6 +15,12 @@
       port: '',
       public_key: '',
     },
+    reset_ssh_host_key: false,
+  };
+
+  var SYNC_ERRORS = {
+    host_key_mismatch: 'pxe.file.sync_error.HOST_KEY_MISMATCH',
+    host_key_not_recorded: 'pxe.file.sync_error.HOST_KEY_NOT_RECORDED',
   };
 
   angular
@@ -34,13 +40,14 @@
   /**
    * @ngInject
    */
-  function PxeFileFormCtrl(Select, $scope, _, $rootScope) {
+  function PxeFileFormCtrl(Select, $scope, _, $rootScope, $translate) {
     var pxeFileForm = this;
 
     pxeFileForm.$onInit = init;
     pxeFileForm.input = _.clone(INPUTS);
     pxeFileForm.parentServers = Select('pxe/file');
     pxeFileForm.groups = Select('group');
+    pxeFileForm.syncErrorText = syncErrorText;
 
     //////////
 
@@ -62,10 +69,16 @@
     function storeState(response) {
       $rootScope.$evalAsync(function () {
         fillFormInputs();
+        // Resetting the SSH host key is a one-off action, not a setting: don't repeat it on the next save.
+        pxeFileForm.input.reset_ssh_host_key = false;
         pxeFileForm.groups.selected = response.group;
         pxeFileForm.parentServers.selected = response.parent;
         pxeFileForm.parentServers = pxeFileForm.parentServers.filter({'id_not_in[]': response.id})
       });
+    }
+
+    function syncErrorText(error) {
+      return $translate.instant(SYNC_ERRORS[error] || 'pxe.file.sync_error.FAILED');
     }
 
     function getData() {
@@ -76,6 +89,8 @@
         if (!data.http.https_port) {
           delete data.http.https_port;
         }
+        // The recorded host key is reported by the API, not set here.
+        data.ssh = _.omit(data.ssh, ['host_key', 'host_key_checked']);
         data.group_id = pxeFileForm.groups.getSelected('id') || null;
         data.parent_id = pxeFileForm.parentServers.getSelected('id') || null;
 

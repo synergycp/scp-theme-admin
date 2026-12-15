@@ -21,10 +21,14 @@ block columns
     )
   td(ng-if="table.showHealth")
     console-server-health(server="row")
-  td(
-    ng-if="table.showHostname"
-    ng-bind="row.hostname"
-  )
+  td(ng-if="table.showHostname")
+    span(ng-bind="row.hostname")
+    |  
+    span.label.label-warning(
+      ng-if="row.use_https && !row.https.in_use"
+      translate="console.server.list.HTTPS_PENDING"
+      uib-tooltip="{{ row.https.error }}"
+    )
   td(ng-if="table.showActions")
     .btn-group.btn-group-xs
       a.btn.btn-default(

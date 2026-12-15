@@ -223,6 +223,12 @@
     "dhcp": {
         "list": {
             "TITLE": "Deploy DHCP Servers",
+            "HTTPS_PENDING": "HTTPS pending",
+            "heading": {
+                "NAME": "Name",
+                "API_URL": "API URL",
+                "VERSION": "Version"
+            },
             "filter": {
                 "search": {
                     "LABEL": "Search",
@@ -260,7 +266,17 @@
                 "PLACEHOLDER": "3000"
             },
             "https": {
-                "LABEL": "Use HTTPS"
+                "LABEL": "Use HTTPS",
+                "HELP": "The DHCP server must be registered by a hostname that points to it, and port 80 on the DHCP server must be reachable from the internet so that it can get its certificate. After saving, the connection switches to HTTPS once the DHCP server has its certificate.",
+                "port": {
+                    "LABEL": "HTTPS API Port",
+                    "PLACEHOLDER": "3443"
+                },
+                "status": {
+                    "LABEL": "HTTPS Status",
+                    "IN_USE": "In use",
+                    "PENDING": "Not in use yet. Save the settings to start the setup."
+                }
             },
             "api_key": {
                 "LABEL": "API Key"

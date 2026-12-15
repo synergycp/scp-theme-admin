@@ -26,6 +26,39 @@ include /resources/angle/pug/mixins/form
   ng-model="consoleServerForm.input.port"
 )
 
++label("console.server.form.https.LABEL")
+  +checkbox()(
+    ng-model="consoleServerForm.input.use_https"
+  )
+
+div(ng-if="consoleServerForm.input.use_https")
+  +field(
+    "console.server.form.https.port.LABEL",
+    "https_port"
+  )(
+    type="number"
+    placeholder="{{ 'console.server.form.https.port.PLACEHOLDER' | translate }}"
+    ng-model="consoleServerForm.input.https_port"
+  )
+    p.help-block(translate="console.server.form.https.HELP")
+  div(ng-if="!consoleServerForm.isCreating")
+    +label("console.server.form.https.status.LABEL")
+      p.form-control-static.text-success(
+        ng-if="consoleServerForm.server.https.in_use"
+        translate="console.server.form.https.status.IN_USE"
+      )
+      p.form-control-static.text-warning(
+        ng-if="!consoleServerForm.server.https.in_use"
+      )
+        span(
+          ng-if="consoleServerForm.server.https.error"
+          ng-bind="consoleServerForm.server.https.error"
+        )
+        span(
+          ng-if="!consoleServerForm.server.https.error"
+          translate="console.server.form.https.status.PENDING"
+        )
+
 +field(
   "console.server.form.api_key.LABEL",
   "api_key"

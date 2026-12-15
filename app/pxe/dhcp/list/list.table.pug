@@ -1,8 +1,9 @@
 extends /resources/angle/pug/table-checkable
 
 block headings
-    th Name
-    th Host
+    th(translate="pxe.dhcp.list.heading.NAME")
+    th(translate="pxe.dhcp.list.heading.API_URL")
+    th(translate="pxe.dhcp.list.heading.VERSION")
 
 block columns
     td
@@ -10,6 +11,16 @@ block columns
         ui-sref="app.pxe.dhcp.view({id: row.id})"
         ng-bind="row.name"
         )
+    td
+        span(
+        ng-bind="row.http.https.in_use ? 'https://'+row.http.host+':'+row.http.https_port : 'http://'+row.http.host+':'+row.http.port"
+        )
+        |  
+        span.label.label-warning(
+        ng-if="row.http.use_https && !row.http.https.in_use"
+        translate="pxe.dhcp.list.HTTPS_PENDING"
+        uib-tooltip="{{ row.http.https.error }}"
+        )
     td(
-    ng-bind="'http'+(row.http.use_https ? 's' : '')+'://'+row.http.host+':'+ row.http.port"
+    ng-bind="row.health.version || '—'"
     )

@@ -10,6 +10,9 @@ block headings
   th.sortable(ng-if="table.showHostname")
     span(translate="console.server.list.heading.HOSTNAME")
     sort(col="hostname")
+  th(translate="console.server.list.heading.CERTIFICATE_EXPIRES")
+  th(translate="console.server.list.heading.VERSION")
+  th(translate="console.server.list.heading.LAST_CHECKED")
   th(ng-if="table.showActions")
     span(translate="console.server.list.heading.ACTIONS")
 
@@ -29,6 +32,21 @@ block columns
       translate="console.server.list.HTTPS_PENDING"
       uib-tooltip="{{ row.https.error }}"
     )
+  td
+    span(
+      ng-if="row.certificate.expires_at"
+      ng-class="{'text-warning': table.certificateNeedsAttention(row)}"
+      uib-tooltip="{{ row.certificate.error }}"
+    )
+      span(date="row.certificate.expires_at" format="mediumDate")
+      |  
+      i.fa.fa-exclamation-triangle(
+        ng-if="table.certificateNeedsAttention(row)"
+      )
+  td(
+    ng-bind="row.version.current.semver || '—'"
+  )
+  td(date="row.health_checked_at")
   td(ng-if="table.showActions")
     .btn-group.btn-group-xs
       a.btn.btn-default(

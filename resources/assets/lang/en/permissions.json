@@ -65,6 +65,9 @@
       },
       "write": {
         "LABEL": "Edit"
+      },
+      "upload": {
+        "LABEL": "Upload Custom Packages"
       }
     },
     "theme": {
@@ -207,6 +210,18 @@
       },
       "delete": {
         "LABEL": "Delete"
+      }
+    }
+  },
+  "datacenter": {
+    "TITLE": "Datacenter",
+    "racks": {
+      "TITLE": "Datacenters & Racks",
+      "read": {
+        "LABEL": "View"
+      },
+      "write": {
+        "LABEL": "Edit"
       }
     }
   },

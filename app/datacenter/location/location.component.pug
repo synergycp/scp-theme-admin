@@ -1,0 +1,27 @@
+.panel.panel-default(ng-if="loc.location !== undefined")
+  .panel-heading
+    h3.panel-title(translate="datacenter.location.TITLE")
+  .panel-body(ng-if="!loc.location")
+    p.text-muted.mb0
+      | {{ 'datacenter.location.NOT_PLACED' | translate }}
+      a.ml-sm(ui-sref="app.datacenter.rack.list" translate="datacenter.location.GO_TO_RACKS")
+  table.table.table-condensed(ng-if="loc.location")
+    tr
+      th(translate="datacenter.location.RACK")
+      td
+        | {{ loc.location.datacenter.name }}
+        span(ng-if="loc.location.rack.row")  / {{ 'datacenter.elevation.ROW' | translate:{row: loc.location.rack.row} }}
+        |  / {{ loc.location.rack.name }} / {{ loc.range() }}
+    tr
+      th(translate="datacenter.location.MOUNTED")
+      td {{ 'datacenter.location.MOUNTED_VALUE' | translate:{face: ('datacenter.face.LABEL_' + loc.location.item.face | translate), depth: ('datacenter.depth.' + loc.location.item.depth | translate)} }}
+    tr(ng-if="loc.location.item.pending || loc.location.rack.pending")
+      th(translate="datacenter.location.STATUS")
+      td
+        span.label.label-warning(translate="{{ loc.location.rack.pending ? 'datacenter.location.RACK_PENDING' : 'datacenter.location.PENDING' }}")
+        span(ng-if="loc.location.item.expected_on")  {{ 'datacenter.location.EXPECTED' | translate:{date: loc.location.item.expected_on} }}
+        span.text-muted(ng-if="loc.location.item.reference")  · {{ loc.location.item.reference }}
+  .panel-footer(ng-if="loc.location")
+    a.btn.btn-default.btn-sm(ui-sref="app.datacenter.rack.view({id: loc.location.rack.id, hl: loc.location.item.id})")
+      i.fa.fa-building
+      |  {{ 'datacenter.location.SHOW' | translate }}

@@ -201,20 +201,30 @@ div.relative(
           allow-multiple-vlans="port.switch.selected.allow_multiple_vlans"
         )
 
-    +field(
-      "server.form.billing.max_bandwidth.LABEL",
-      "port.max_bandwidth"
+    +select(
+      "server.form.billing.max_bandwidth_type.LABEL",
+      "port.max_bandwidth_type"
     )(
-      name="port-{{ portIndex }}.max_bandwidth"
-      translate-attr="{ 'placeholder': 'server.form.billing.max_bandwidth.PLACEHOLDER' }"
-      ng-model="port.max_bandwidth"
-      )
-      p.help-block
-        span(translate="server.form.billing.max_bandwidth.modal.HELP_TEXT")
-        a(
-          translate="server.form.billing.max_bandwidth.modal.HELP_LINK"      
-          ng-click="serverForm.bandwidthModal()"
+      name="port-{{ portIndex }}.max_bandwidth_type"
+      ng-model="port.max_bandwidth_type"
+      ng-options="type as ('server.form.billing.max_bandwidth_type.type.' + type | translate) for type in serverForm.maxBandwidthTypes"
+    )
+
+    div(ng-if="port.max_bandwidth_type !== 'unmetered'")
+      +field(
+        "server.form.billing.max_bandwidth.LABEL",
+        "port.max_bandwidth"
+      )(
+        name="port-{{ portIndex }}.max_bandwidth"
+        translate-attr="{ 'placeholder': 'server.form.billing.max_bandwidth.PLACEHOLDER' }"
+        ng-model="port.max_bandwidth"
         )
+        p.help-block
+          span(translate="server.form.billing.max_bandwidth.modal.HELP_TEXT")
+          a(
+            translate="server.form.billing.max_bandwidth.modal.HELP_LINK"      
+            ng-click="serverForm.bandwidthModal()"
+          )
 
 +btn-full-w("server.form.port.ADD")(
   ng-click="serverForm.ports.add()"
@@ -287,6 +297,29 @@ div.relative(
           ng-model="control.input.admin.password"
           name="control-{{ controlIndex }}.admin.password"
         )
+  div(ng-if="control.type.selected.supports.kvm")
+    +label("server.form.control.certificate.LABEL")
+      +checkbox("server.form.control.certificate.TRUST")(
+        ng-model="control.input.trust_certificate_on_first_use"
+      )
+      div(ng-if="control.id && control.input.trust_certificate_on_first_use")
+        div(ng-if="control.original.certificate")
+          p.form-control-static
+            code(style="white-space: normal; word-break: break-all;") {{ control.original.certificate.fingerprint }}
+            br
+            small.text-muted(
+              ng-if="control.original.certificate.recorded_at",
+              translate="server.form.control.certificate.RECORDED",
+              translate-value-date="{{ control.original.certificate.recorded_at.unix * 1000 | date:'medium' }}"
+            )
+          +checkbox("server.form.control.certificate.RESET")(
+            ng-model="control.input.reset_certificate"
+          )
+        p.form-control-static.text-muted(
+          ng-if="!control.original.certificate",
+          translate="server.form.control.certificate.NOT_RECORDED"
+        )
+      p.help-block(translate="server.form.control.certificate.HELP_TEXT")
 
   +label("server.form.control.client.LABEL")(ng-if="control.type.selected.supports.client_user")
     .row

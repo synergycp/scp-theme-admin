@@ -33,6 +33,7 @@
     ssh_pass: '',
     ssh_en_pass: '',
     ssh_en_type: 0,
+    clear_ssh_en_pass: false,
     snmp_pass: '',
     multi_vlan_logic: MULTI_VLAN_LOGIC.SINGLE,
     snmp_use_32_bit: false,
@@ -43,6 +44,7 @@
     ipv6_address: '',
     use_ssh_ip: false,
     ssh_command_timeout: '',
+    reset_ssh_host_key: false,
   };
 
   angular
@@ -93,6 +95,9 @@
       if(switchForm.form.on) {
         switchForm.form.on(['change', 'load'], function (response) {
           fillFormInputs();
+          // Resetting the SSH host key is a one-off action, not a setting: don't repeat it on the next save.
+          switchForm.input.reset_ssh_host_key = false;
+          clearSavedPasswordInputs();
 
           _.setContents(switchForm.groups.selected, response.groups);
         });
@@ -116,6 +121,16 @@
       switchForm.layer3 = switchForm.input.function === FUNCTION.LAYER_3;
     }
 
+    /**
+     * Saved passwords are never sent back, so the fields start empty: blank keeps the saved value.
+     */
+    function clearSavedPasswordInputs() {
+      switchForm.input.ssh_pass = '';
+      switchForm.input.ssh_en_pass = '';
+      switchForm.input.snmp_pass = '';
+      switchForm.input.clear_ssh_en_pass = false;
+    }
+
     function loadUplinks() {
       return Api.all('switch/'+switchForm.form.input.id+'/uplink')
         .getList()
@@ -133,8 +148,13 @@
     function getData() {
       var currentUplinkSwitchIds = _.map(switchForm.uplinks.selected, 'id');
       var originalUplinkSwitchIds = _.map(switchForm.uplinksOriginal, 'parent.id');
+      var input = _.clone(switchForm.input);
+      if (input.clear_ssh_en_pass) {
+        input.ssh_en_pass = '';
+      }
+
       return {
-        switch: _.assign(_.clone(switchForm.input), {
+        switch: _.assign(input, {
           groups: _.map(switchForm.groups.selected, 'id'),
           function: switchForm.layer3 ? FUNCTION.LAYER_3 : FUNCTION.LAYER_2,
         }),

@@ -8,6 +8,7 @@
     },
     "list": {
       "TITLE": "Console Servers",
+      "HTTPS_PENDING": "HTTPS pending",
       "heading": {
         "NAME": "Name",
         "HEALTH": "Health",
@@ -39,6 +40,19 @@
       "port": {
         "LABEL": "API Port",
         "PLACEHOLDER": "3000"
+      },
+      "https": {
+        "LABEL": "Use HTTPS",
+        "HELP": "The console server must be version 2.1.0 or newer, and this port must be reachable from the SynergyCP server. After saving, the connection switches to HTTPS once that works.",
+        "port": {
+          "LABEL": "HTTPS API Port",
+          "PLACEHOLDER": "3443"
+        },
+        "status": {
+          "LABEL": "HTTPS Status",
+          "IN_USE": "In use",
+          "PENDING": "Not in use yet. Save the settings to start the setup."
+        }
       },
       "api_key": {
         "LABEL": "API Key",

@@ -6,6 +6,7 @@
     "scp.angle.layout.list",
 
     "app.system.dashboard",
+    "app.system.debug-mode",
     "app.system.email",
     "app.system.license",
     "app.system.integration",

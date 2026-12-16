@@ -1,0 +1,51 @@
+doctype html
+include /resources/angle/pug/mixins/form
+
++select("datacenter.rack.form.datacenter.LABEL", "datacenter_id")(
+  ng-model="rackForm.input.datacenter_id"
+  ng-options="dc.id as dc.name for dc in rackForm.datacenters"
+)
+  option(value="" translate="datacenter.rack.form.datacenter.PLACEHOLDER")
+
++field("datacenter.rack.form.name.LABEL", "name")(
+  placeholder="{{ 'datacenter.rack.form.name.PLACEHOLDER' | translate }}"
+  ng-model="rackForm.input.name"
+  maxlength="64"
+)
+
++field("datacenter.rack.form.row.LABEL", "row")(
+  placeholder="{{ 'datacenter.rack.form.row.PLACEHOLDER' | translate }}"
+  ng-model="rackForm.input.row"
+)
+
++field("datacenter.rack.form.units.LABEL", "units")(
+  type="number"
+  min="1"
+  max="{{ rackForm.maxUnits }}"
+  step="1"
+  ng-model="rackForm.input.units"
+)
+
++field("datacenter.rack.form.power.LABEL", "power_budget_watts")(
+  type="number"
+  min="0"
+  placeholder="{{ 'datacenter.rack.form.power.PLACEHOLDER' | translate }}"
+  ng-model="rackForm.input.power_budget_watts"
+)
+
+.form-group
+  .col-md-9.col-md-offset-3.col-sm-10.col-sm-offset-2
+    +checkbox("datacenter.rack.form.pending.LABEL", "pending")(
+      ng-model="rackForm.input.pending"
+    )
+
+div(ng-if="rackForm.input.pending")
+  +field("datacenter.rack.form.expected_on.LABEL", "expected_on")(
+    type="date"
+    ng-model="rackForm.input.expected_on"
+  )
+
+  +field("datacenter.rack.form.reference.LABEL", "reference")(
+    placeholder="{{ 'datacenter.rack.form.reference.PLACEHOLDER' | translate }}"
+    ng-model="rackForm.input.reference"
+  )

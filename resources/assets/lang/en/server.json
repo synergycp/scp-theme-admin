@@ -38,7 +38,9 @@
     }
   },
   "alert": {
-    "SUSPENDED": "This server is currently suspended so the client does not have access to any controls."
+    "SUSPENDED": "This server is currently suspended so the client does not have access to any controls.",
+    "PROVISIONING_HOLD": "This server is on Provisioning Hold, so it is excluded from automatic provisioning. Edit the server to remove the hold.",
+    "NOT_PROVISIONABLE": "This server cannot be provisioned until a MAC address is set on its primary port. Edit the server to add one."
   },
   "form": {
     "no-space": {
@@ -153,6 +155,14 @@
         "LABEL": "Hostname",
         "PLACEHOLDER": "Hostname or IP Address"
       },
+      "certificate": {
+        "LABEL": "BMC Certificate",
+        "TRUST": "Trust the BMC's own certificate, recorded on first use",
+        "RECORDED": "SHA-256 fingerprint, recorded {{date}}",
+        "NOT_RECORDED": "Not recorded yet. It will be recorded the next time SynergyCP connects to this BMC over HTTPS.",
+        "RESET": "Reset recorded certificate on save",
+        "HELP_TEXT": "When launching KVM, SynergyCP signs in to the BMC only if it presents the recorded certificate. If the BMC's certificate was replaced (for example by a firmware update), KVM will not launch until you reset it; the new certificate is recorded on the next connection. Uncheck the first option only for a BMC with a certificate from a public certificate authority that matches its hostname."
+      },
       "admin": {
         "LABEL": "IPMI Admin",
         "username": {
@@ -195,13 +205,22 @@
       },
       "max_bandwidth": {
         "LABEL": "Max Bandwidth",
-        "PLACEHOLDER": "e.g. 10TB. Leave blank for no maximum",
+        "PLACEHOLDER": "e.g. 10TB",
         "modal": {
           "HELP_TEXT": "Read more about our ",
           "HELP_LINK": "automatic server suspension.",
           "TITLE": "Automatic Server Suspension",
           "BODY": "The server will automatically be suspended until its next billing cycle starts if it reaches this threshold, unless it is assigned to a client that has VIP privileges. If there is a client attached, the client will receive an email once the usage reaches 90% of the limit (whether or not they are VIP). The usage resets monthly based on the server's billing date.",
           "CLOSE": "Close"
+        }
+      },
+      "max_bandwidth_type": {
+        "LABEL": "Max Bandwidth Type",
+        "type": {
+          "unmetered": "Unmetered",
+          "combined": "Combined (ingress + egress)",
+          "ingress": "Ingress only",
+          "egress": "Egress only"
         }
       }
     },
@@ -517,11 +536,28 @@
     "billing": {
       "limits": {
         "CANCEL": "Cancel",
-        "SUBMIT": "Set Bandwidth Limit",
-        "TITLE": "Set Bandwidth Limit",
+        "SUBMIT": "Set Max Bandwidth",
+        "TITLE": "Set Max Bandwidth",
         "bandwidth": {
-          "LABEL": "Bandwidth Limit",
-          "PLACEHOLDER": "e.g. 10TB. Leave blank for no limit."
+          "LABEL": "Max Bandwidth",
+          "PLACEHOLDER": "e.g. 10TB. Leave blank to leave unchanged."
+        },
+        "type": {
+          "LABEL": "Max Bandwidth Type",
+          "UNMETERED_HELP": "The Max Bandwidth will be removed from the selected servers.",
+          "option": {
+            "unchanged": "Leave unchanged",
+            "unmetered": "Unmetered",
+            "combined": "Combined (ingress + egress)",
+            "ingress": "Ingress only",
+            "egress": "Egress only"
+          }
+        },
+        "unmetered": {
+          "TITLE": "Make Servers Unmetered",
+          "SUBMIT": "Remove Max Bandwidth",
+          "CANCEL": "Cancel",
+          "BODY": "Click \"Remove Max Bandwidth\" to remove the Max Bandwidth from these servers:"
         }
       },
       "date": {
@@ -598,9 +634,10 @@
         "Remove IPMI user",
         "Turn server off via IPMI",
         "Turn off server's switch port",
-        "Remove any IPMI ACLs"
+        "Remove any IPMI ACLs",
+        "Delete all containerized console sessions"
       ],
-      "ACTION_COUNT": "7",
+      "ACTION_COUNT": "8",
       "CONFIRM": "Click \"Wipe\" to wipe these servers:"
     }
   },
@@ -614,6 +651,10 @@
   "provision": {
     "TITLE": "Provision Server",
     "SUBMIT": "Provision",
+    "blocked": {
+      "NO_MAC": "This server cannot be provisioned until a MAC address is set on its primary port.",
+      "ASSIGNED": "This server already has a client assigned."
+    },
     "server": {
       "LABEL": "Server",
       "PLACEHOLDER": "Type to search..."
@@ -642,8 +683,9 @@
           "ONE": "1"
         },
         "index": {
-          "LABEL": "Disk Index",
-          "HELP": "0 for first disk, 1 for second, etc."
+          "LABEL": "Install to Disk",
+          "OPTION": "Disk",
+          "HELP": "Disks are listed in inventory order, which is not guaranteed to match the order the installer detects them."
         }
       }
     },
@@ -699,6 +741,13 @@
           "SUBMIT": "Disable Port"
         }
       }
+    }
+  },
+  "usage": {
+    "type": {
+      "unmetered": "Unmetered",
+      "ingress": "ingress only",
+      "egress": "egress only"
     }
   }
 }

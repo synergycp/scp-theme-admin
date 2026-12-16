@@ -70,8 +70,16 @@
         "PLACEHOLDER": "SSH Username"
       },
       "password": {
-        "PLACEHOLDER": "SSH Password"
+        "PLACEHOLDER": "SSH Password",
+        "PLACEHOLDER_SAVED": "Saved. Type a new password to replace it."
       }
+    },
+    "ssh_host_key": {
+      "LABEL": "SSH Host Key",
+      "RECORDED": "Recorded {{date}}",
+      "NOT_RECORDED": "Not recorded yet. It will be recorded the next time SynergyCP connects to this switch.",
+      "RESET": "Reset SSH host key on save",
+      "HELP_TEXT": "SynergyCP only sends the switch's credentials after checking this key. If the switch was replaced or its SSH key was regenerated, commands will fail until you reset the key; the new key is recorded on the next connection."
     },
     "enable": {
       "type": {
@@ -81,12 +89,15 @@
       },
       "password": {
         "LABEL": "(En)able Pass",
-        "PLACEHOLDER": "Optional. Leave blank if enable does not require a password."
+        "PLACEHOLDER": "Optional. Leave blank if enable does not require a password.",
+        "PLACEHOLDER_SAVED": "Saved. Type a new password to replace it.",
+        "REMOVE": "Remove the saved password"
       }
     },
     "snmp": {
       "LABEL": "SNMP Key",
-      "PLACEHOLDER": "SNMP Community / Key"
+      "PLACEHOLDER": "SNMP Community / Key",
+      "PLACEHOLDER_SAVED": "Saved. Type a new value to replace it."
     },
     "type": {
       "LABEL": "Type",

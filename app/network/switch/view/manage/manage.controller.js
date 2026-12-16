@@ -160,6 +160,9 @@
           templateUrl: PANELS + '/panel.details.html',
           context: panelContext,
         }, {
+          templateUrl: 'app/datacenter/location/location.panel.html',
+          context: panelContext,
+        }, {
           templateUrl: PANELS + '/panel.notes.html',
           context: panelContext,
         }, {

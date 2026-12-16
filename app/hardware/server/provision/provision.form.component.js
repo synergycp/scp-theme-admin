@@ -59,7 +59,9 @@
     provisionForm.input = _.clone(INPUT);
     provisionForm.client = Select('client');
     provisionForm.createClient = openCreateClientModal;
+    provisionForm.isBlocked = isBlocked;
     provisionForm.bandwidthModal = openBandwidthHelpModal;
+    provisionForm.maxBandwidthTypes = ['unmetered', 'combined', 'ingress', 'egress'];
     provisionForm.group = Select('group')
       .filter(FILTER.GROUP)
       .on('change', syncGroupToEntities)
@@ -97,6 +99,8 @@
     provisionForm.addOns.on(['set', 'add', 'rem', 'change'], clear.bind(null, provisionForm.server));
     provisionForm.osReloads = (new Profiles()).add();
     provisionForm.billing = {
+      max_bandwidth: '',
+      max_bandwidth_type: 'unmetered',
       integration: Select('integration'),
       date: {
         value: new Date(),
@@ -134,6 +138,16 @@
       fillFormInputs();
 
       provisionForm.form.getData = getData;
+      provisionForm.form.isBlocked = isBlocked;
+    }
+
+    /**
+     * The page was opened for a specific server that cannot be provisioned
+     * (no MAC address on the primary port, or a client is already assigned).
+     */
+    function isBlocked() {
+      return !!provisionForm.serverId &&
+        _.get(provisionForm, 'server.selected.is_provisionable') === false;
     }
 
     function syncServer(server) {
@@ -146,14 +160,20 @@
           provisionForm.server.selected = res;
         });
 
+      // A server without a port has no group.
+      var groupId = _.get(server, 'group.id');
+      if (!groupId) {
+        return;
+      }
+
       if (!provisionForm.group.getSelected('id')) {
-        provisionForm.group.setSelectedId(server.group.id);
+        provisionForm.group.setSelectedId(groupId);
       }
 
       // Primary group can be different from the IP group.
       provisionForm.entities
         .filter({
-          ip_group: server.group.id,
+          ip_group: groupId,
         })
         .load()
       ;
@@ -288,7 +308,10 @@
       };
       data.billing.date = provisionForm.billing.date.value ? moment(provisionForm.billing.date.value)
         .toISOString() : null;
-      data.billing.max_bandwidth = provisionForm.billing.max_bandwidth;
+      data.billing.max_bandwidth_type = provisionForm.billing.max_bandwidth_type;
+      data.billing.max_bandwidth = provisionForm.billing.max_bandwidth_type === 'unmetered'
+        ? ''
+        : provisionForm.billing.max_bandwidth;
       data.server = {
         id: provisionForm.server.getSelected('id'),
       };

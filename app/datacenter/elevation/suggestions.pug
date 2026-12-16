@@ -1,0 +1,13 @@
+.panel.panel-default(ng-if="sug.groups.length")
+  .panel-heading
+    h3.panel-title(translate="datacenter.suggestions.TITLE")
+  .panel-body
+    div(ng-repeat="group in sug.groups")
+      p {{ 'datacenter.suggestions.TEXT' | translate:{count: group.servers.length, switch: group.switch.name} }}
+      table.table.table-condensed
+        tr(ng-repeat="row in group.servers")
+          td
+            a(ui-sref="app.hardware.server.view.manage({id: row.server.id})" ng-bind="row.server.nickname || ('#' + row.server.id)")
+          td.text-muted(ng-bind="row.switch_port")
+          td.text-right(ng-if="sug.canEdit")
+            button.btn.btn-default.btn-xs(type="button" ng-click="sug.onPlace({row: row})" translate="datacenter.suggestions.PLACE")

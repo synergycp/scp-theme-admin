@@ -27,14 +27,17 @@
 
     //////////
 
+    // Runs on every digest: cache misses too, so an unmapped URL warns once instead of on each tick.
     function getHref(target) {
-      try {
-        return target.href = target.href ||
-          Url.get(target.url)
-          ;
-      } catch (_) {
-        return null;
+      if (!('href' in target)) {
+        try {
+          target.href = target.url ? Url.get(target.url) || null : null;
+        } catch (_) {
+          target.href = null;
+        }
       }
+
+      return target.href;
     }
 
     function init() {

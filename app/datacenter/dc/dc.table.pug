@@ -1,0 +1,35 @@
+extends /resources/angle/pug/table-checkable
+
+block headings
+  th.sortable
+    span(translate="datacenter.dc.list.heading.NAME")
+    sort(col="name")
+  th.sortable
+    span(translate="datacenter.dc.list.heading.CITY")
+    sort(col="city")
+  th(translate="datacenter.dc.list.heading.RACKS")
+  th(translate="datacenter.dc.list.heading.SERVERS")
+  th(translate="datacenter.dc.list.heading.U_USED")
+  th(translate="datacenter.dc.list.heading.PENDING")
+  th(translate="datacenter.dc.list.heading.ACTIONS")
+
+block columns
+  td
+    a(ui-sref="app.datacenter.dc.view({id: row.id})" ng-bind="row.name")
+  td(ng-bind="row.city")
+  td
+    a(
+      ui-sref="app.datacenter.rack.list({datacenter: row.id})"
+      ng-bind="row.rack_count"
+    )
+  td(ng-bind="row.servers_placed")
+  td
+    span(ng-if="row.units_total") {{ (100 * row.units_used / row.units_total) | number:0 }}%
+    span.text-muted(ng-if="!row.units_total") —
+  td(ng-bind="row.units_pending")
+  td
+    .btn-group.btn-group-xs
+      a.btn.btn-default(
+        ui-sref="app.datacenter.dc.view({id: row.id})"
+        translate="app.action.EDIT"
+      )

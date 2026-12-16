@@ -121,7 +121,9 @@
     "upload": {
       "TITLE": "(Optional) Upload your own package",
       "LABEL": "Archive",
-      "HELP": "Must be in .tar.gz format and must contain a single folder which is your package slug above"
+      "HELP": "Must be in .tar.gz format and must contain a single folder which is your package slug above",
+      "TURNED_OFF": "Uploading your own package is turned off on this installation.",
+      "TURNED_OFF_HELP": "How to turn it on"
     }
   },
   "modal": {

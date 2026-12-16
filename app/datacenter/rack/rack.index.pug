@@ -1,0 +1,39 @@
+extends /resources/angle/pug/list-page
+include /resources/angle/pug/mixins/list
+
+block list
+  list.panel.panel-default(list="vm.list")
+    list-header(text="datacenter.rack.list.TITLE")
+      a.btn.btn-default(ng-click="vm.list.scrollToAnchor('rack-create-form')")
+        i.fa.fa-plus
+      a.btn.btn-default(ng-click="vm.list.refresh.now()")
+        i.fa.fa-refresh
+    .panel-body.form-inline
+      label(for="rack-filter-dc" translate="datacenter.rack.list.filter.DATACENTER")
+      |  
+      select.form-control#rack-filter-dc(
+        ng-model="vm.filter.datacenter"
+        ng-change="vm.onFilterChange()"
+        ng-options="dc.id as dc.name for dc in vm.datacenters"
+      )
+        option(value="" translate="datacenter.rack.list.filter.ALL")
+    rack-table.border-top-table.scrollable-block
+    list-footer
+
+block bottom-left
+  .panel.panel-default#rack-create-form
+    .panel-heading
+      h3.panel-title(translate="datacenter.rack.form.title.CREATE")
+    .panel-body.form-horizontal
+      rack-form(form="vm.create" datacenters="vm.datacenters")
+      button.btn.btn-primary.pull-right(
+        ng-click="vm.create.submit()"
+        translate="datacenter.rack.form.SUBMIT"
+      )
+
+block bottom-right
+  logs(
+    heading="Rack Logs"
+    filter="vm.logs.filter"
+    listen-to="vm.list"
+  )

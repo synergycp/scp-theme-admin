@@ -12,9 +12,23 @@ include /resources/angle/pug/mixins/form
       translate="package.form.slug.HELP"
     )
 
-hr
+div(ng-if="packageForm.canUpload")
+  hr
 
-h4(translate="package.form.upload.TITLE")
-+label("{{ 'package.form.upload.LABEL' | translate }}", 'package')
-  +file-upload("packageForm.package")
-  p.help-block(translate="package.form.upload.HELP")
+  h4(translate="package.form.upload.TITLE")
+  +label("{{ 'package.form.upload.LABEL' | translate }}", 'package')
+    +file-upload("packageForm.package")
+    p.help-block(translate="package.form.upload.HELP")
+
+div(ng-if="packageForm.uploadTurnedOff")
+  hr
+
+  p.help-block
+    span(translate="package.form.upload.TURNED_OFF")
+    |  
+    a(
+      ng-href="{{ packageForm.uploadHelpUrl }}",
+      target="_blank",
+      rel="noopener",
+      translate="package.form.upload.TURNED_OFF_HELP"
+    )

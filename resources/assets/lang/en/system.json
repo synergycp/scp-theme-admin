@@ -46,6 +46,10 @@
         "search": {
           "LABEL": "Search",
           "PLACEHOLDER": "Type to search..."
+        },
+        "user": {
+          "LABEL": "User",
+          "PLACEHOLDER": "Select a user..."
         }
       }
     }
@@ -61,6 +65,11 @@
         "ALLOW-NON": "Allow non-SSL",
         "REQUIRE": "Require SSL"
       }
+    },
+    "secret": {
+      "PLACEHOLDER_SET": "Saved. Type a new value to replace it.",
+      "PLACEHOLDER_UNSET": "Not set",
+      "CLEAR": "Remove the saved value"
     }
   },
   "integration": {
@@ -88,6 +97,10 @@
       },
       "permission_group": {
         "LABEL": "Permission Group"
+      },
+      "allowed_origin": {
+        "LABEL": "Allowed Website",
+        "PLACEHOLDER": "Optional. The website of this program if its pages call the API from the browser, e.g. https://billing.example.com"
       }
     },
     "modal": {

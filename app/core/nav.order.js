@@ -15,6 +15,7 @@
       'dashboard',
       'user',
       'network',
+      'datacenter',
       'hardware',
       'system',
     ]);

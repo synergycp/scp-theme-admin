@@ -1,4 +1,4 @@
-.btn-group.btn-group-lg
+.btn-group.btn-group-lg(ng-if="buttons.canWrite")
   a.btn.btn-warning(
     ng-click="buttons.overwrite()"
     translate="template.suggested-change.buttons.OVERWRITE"

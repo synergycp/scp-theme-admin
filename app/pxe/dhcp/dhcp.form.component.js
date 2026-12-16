@@ -7,6 +7,7 @@
             host: '',
             port: '',
             use_https: false,
+            https_port: '',
             api_key: ''
         }
     };
@@ -59,6 +60,12 @@
 
         function getData() {
             var data = _.clone(pxeDhcpForm.input);
+            // `http.https` is status the API reports, not a setting. An empty
+            // port means "use the default".
+            data.http = _.omit(data.http, 'https');
+            if (!data.http.https_port) {
+                delete data.http.https_port;
+            }
 
             return data;
         }

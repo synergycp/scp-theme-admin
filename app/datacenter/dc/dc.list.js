@@ -34,8 +34,17 @@
   /**
    * @ngInject
    */
-  function DatacenterIndexCtrl(DatacenterList, Api, $scope, $state, $stateParams) {
+  function DatacenterIndexCtrl(DatacenterList, Api, Permission, DcimImportModal, $scope, $state, $stateParams) {
     var vm = this;
+
+    // CSV import lives in a modal next to "+"; needs write permission like the API.
+    vm.canImport = false;
+    vm.openImport = function () {
+      DcimImportModal.open().then(vm.list.refresh.now);
+    };
+    Permission.map().then(function (map) {
+      vm.canImport = !!_.get(map, 'datacenter.racks.write');
+    });
 
     // Table or cards tab, kept in the URL (?view=cards).
     vm.view = $stateParams.view === 'cards' ? 'cards' : 'table';

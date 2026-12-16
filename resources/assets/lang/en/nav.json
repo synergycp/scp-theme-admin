@@ -13,8 +13,7 @@
     "TITLE": "Datacenter",
     "DATACENTERS": "Datacenters",
     "RACKS": "Racks",
-    "PENDING": "Pending",
-    "IMPORT": "Import"
+    "PENDING": "Pending"
   },
   "pxe": {
     "TITLE": "OS Reloads"

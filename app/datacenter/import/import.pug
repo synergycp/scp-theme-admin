@@ -1,48 +1,51 @@
-.content-heading(translate="datacenter.import.TITLE")
+.modal-header
+  button.close(type="button" ng-click="$dismiss()" aria-label="Close") &times;
+  h4.modal-title(translate="datacenter.import.TITLE")
 
-.panel.panel-default
-  .panel-body
-    p(translate="datacenter.import.HELP")
-    p
-      a.btn.btn-default.btn-sm(ng-href="{{ vm.templateHref }}" download="dcim-import-template.csv")
-        i.fa.fa-download
-        |  {{ 'datacenter.import.TEMPLATE' | translate }}
-    .form-inline
-      input#import-file(
-        type="file"
-        accept=".csv,text/csv"
-        ngf-select
-        ng-model="vm.file"
-        ng-change="vm.onFile()"
-      )
-    p.mt
-      button.btn.btn-default(type="button" ng-disabled="!vm.file || vm.busy" ng-click="vm.preview()" translate="datacenter.import.PREVIEW")
-      button.btn.btn-primary.ml-sm(type="button" ng-disabled="!vm.canApply()" ng-click="vm.apply()" translate="datacenter.import.APPLY")
-      span.text-muted.ml-sm(ng-if="vm.busy" translate="datacenter.import.WORKING")
+.modal-body
+  p(translate="datacenter.import.HELP")
+  p
+    button.btn.btn-default.btn-sm(type="button" ng-click="vm.downloadTemplate()")
+      i.fa.fa-download
+      |  {{ 'datacenter.import.TEMPLATE' | translate }}
+  .form-inline
+    input#import-file(
+      type="file"
+      accept=".csv,text/csv"
+      ngf-select
+      ng-model="vm.file"
+      ng-change="vm.onFile()"
+    )
 
-.panel.panel-default(ng-if="vm.result")
-  .panel-heading
-    h3.panel-title
+  div.mt(ng-if="vm.result")
+    h4
       span(translate="{{ vm.applied ? 'datacenter.import.RESULT_APPLIED' : 'datacenter.import.RESULT_PREVIEW' }}")
       small.text-muted
         |  · {{ (vm.applied ? 'datacenter.import.COUNTS_APPLIED' : 'datacenter.import.COUNTS_PREVIEW') | translate:{dcs: vm.result.counts.datacenters_created, racks: vm.result.counts.racks_created, items: vm.result.counts.items_created} }}
       span.label.label-danger.ml-sm(ng-if="vm.result.counts.errors") {{ 'datacenter.import.ERRORS' | translate:{count: vm.result.counts.errors} }}
-  .panel-body(ng-if="vm.result.racks.length")
-    strong(translate="datacenter.import.RACKS")
-    span(ng-repeat="rack in vm.result.racks")
-      a.ml-sm(ng-if="rack.id" ui-sref="app.datacenter.rack.view({id: rack.id})") {{ rack.datacenter.name }} / {{ rack.name }}
-      span.ml-sm(ng-if="!rack.id") {{ rack.datacenter.name }} / {{ rack.name }}
-      span.label.label-info.ml-sm(ng-if="rack.created" translate="datacenter.import.NEW")
-  table.table.table-condensed.table-striped
-    thead
-      tr
-        th(translate="datacenter.import.heading.LINE")
-        th(translate="datacenter.import.heading.STATUS")
-        th(translate="datacenter.import.heading.MESSAGES")
-    tbody
-      tr(ng-repeat="row in vm.result.rows" ng-class="{danger: row.status === 'error'}")
-        td(ng-bind="row.line")
-        td
-          span.label(ng-class="{'label-danger': row.status === 'error', 'label-success': row.status === 'create', 'label-default': row.status === 'ok'}" ng-bind="row.status")
-        td
-          div(ng-repeat="message in row.messages track by $index" ng-bind="message")
+    p(ng-if="vm.result.racks.length")
+      strong(translate="datacenter.import.RACKS")
+      span(ng-repeat="rack in vm.result.racks")
+        a.ml-sm(ng-if="rack.id" ui-sref="app.datacenter.rack.view({id: rack.id})" ng-click="$close()") {{ rack.datacenter.name }} / {{ rack.name }}
+        span.ml-sm(ng-if="!rack.id") {{ rack.datacenter.name }} / {{ rack.name }}
+        span.label.label-info.ml-sm(ng-if="rack.created" translate="datacenter.import.NEW")
+    div(style="max-height: 45vh; overflow: auto")
+      table.table.table-condensed.table-striped
+        thead
+          tr
+            th(translate="datacenter.import.heading.LINE")
+            th(translate="datacenter.import.heading.STATUS")
+            th(translate="datacenter.import.heading.MESSAGES")
+        tbody
+          tr(ng-repeat="row in vm.result.rows" ng-class="{danger: row.status === 'error'}")
+            td(ng-bind="row.line")
+            td
+              span.label(ng-class="{'label-danger': row.status === 'error', 'label-success': row.status === 'create', 'label-default': row.status === 'ok'}" ng-bind="row.status")
+            td
+              div(ng-repeat="message in row.messages track by $index" ng-bind="message")
+
+.modal-footer
+  span.text-muted.pull-left(ng-if="vm.busy" translate="datacenter.import.WORKING")
+  button.btn.btn-default(type="button" ng-click="$close()" translate="datacenter.import.CLOSE")
+  button.btn.btn-default(type="button" ng-disabled="!vm.file || vm.busy" ng-click="vm.preview()" translate="datacenter.import.PREVIEW")
+  button.btn.btn-primary(type="button" ng-disabled="!vm.canApply()" ng-click="vm.apply()" translate="datacenter.import.APPLY")

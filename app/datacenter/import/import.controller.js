@@ -10,8 +10,26 @@
 
   angular
     .module('app.datacenter')
+    .service('DcimImportModal', DcimImportModalService)
     .controller('DcimImportCtrl', DcimImportCtrl)
     ;
+
+  /**
+   * Opened from the Datacenters list header. Resolves whenever the modal goes away (closed or dismissed):
+   * the caller refreshes either way, since Apply may already have written.
+   *
+   * @ngInject
+   */
+  function DcimImportModalService($uibModal) {
+    this.open = function () {
+      return $uibModal.open({
+        templateUrl: 'app/datacenter/import/import.html',
+        controller: 'DcimImportCtrl',
+        controllerAs: 'vm',
+        size: 'lg',
+      }).result.catch(angular.noop);
+    };
+  }
 
   /**
    * CSV import: Preview (dry run) → rows / counts → Apply only when there are no errors.
@@ -21,7 +39,7 @@
   function DcimImportCtrl(ApiUpload) {
     var vm = this;
 
-    vm.templateHref = 'data:text/csv;charset=utf-8,' + encodeURIComponent(TEMPLATE);
+    vm.downloadTemplate = downloadTemplate;
     vm.file = null;
     vm.result = null;
     vm.applied = false;
@@ -33,6 +51,21 @@
       vm.result = null;
       vm.applied = false;
     };
+
+    // Blob + object URL built on click: Chrome silently drops some data: URL downloads.
+    function downloadTemplate() {
+      var url = URL.createObjectURL(new Blob([TEMPLATE], {type: 'text/csv;charset=utf-8'}));
+      var link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'dcim-import-template.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }
 
     function canApply() {
       return !vm.busy && !vm.applied && vm.result && vm.result.counts && vm.result.counts.errors === 0;

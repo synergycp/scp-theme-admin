@@ -18,11 +18,6 @@
     sref: 'app.datacenter.pending',
   };
 
-  var IMPORT = {
-    translate: 'nav.datacenter.IMPORT',
-    sref: 'app.datacenter.import',
-  };
-
   /**
    * @ngInject
    */
@@ -51,16 +46,12 @@
         group.item(RACKS);
         group.item(PENDING);
       }
-      if (_.get(map, 'datacenter.racks.write')) {
-        group.item(IMPORT);
-      }
     }
 
     function hide() {
       group.remove(DATACENTERS);
       group.remove(RACKS);
       group.remove(PENDING);
-      group.remove(IMPORT);
     }
   }
 })();

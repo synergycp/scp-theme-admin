@@ -60,12 +60,6 @@
         reloadOnSearch: false,
         templateUrl: helper.basepath('datacenter/pending/pending.html'),
       })
-      .state('app.datacenter.import', {
-        url: '/import',
-        title: 'Import',
-        controller: 'DcimImportCtrl as vm',
-        templateUrl: helper.basepath('datacenter/import/import.html'),
-      })
       .state('app.datacenter.rack.edit', {
         url: '/:id/edit',
         title: 'Edit Rack',
@@ -73,5 +67,10 @@
         templateUrl: helper.basepath('datacenter/rack/rack.edit.html'),
       })
       ;
+
+    // Log targets link to API URLs (e.g. ".../datacenter/2"); map them to the admin page.
+    helper.url.map('/datacenter/([0-9]+)', function ($state, id) {
+      return 'datacenter/dc/' + id;
+    });
   }
 })();

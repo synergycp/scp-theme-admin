@@ -7,6 +7,8 @@ block list
     .dc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 15px; background: #f5f7fa; }
     .dc-card { margin: 0; cursor: pointer; overflow: hidden; transition: box-shadow .15s; }
     .dc-card:hover { box-shadow: 0 6px 12px rgba(0, 0, 0, .15); }
+    /* No transition on ng-repeat enter/leave: ngAnimate would keep the old page's cards until it ends. */
+    .dc-card.ng-enter, .dc-card.ng-leave { transition: none; }
     .dc-thumb { padding: 12px; border-bottom: 1px solid #eee; display: grid; place-items: center; }
     .dc-thumb-svg { width: 100%; max-width: 360px; height: auto; display: block; }
     .dc-thumb .rk { cursor: pointer; }
@@ -24,6 +26,13 @@ block list
     list-header(text="datacenter.dc.list.TITLE")
       a.btn.btn-default(ng-click="vm.list.scrollToAnchor('datacenter-create-form')")
         i.fa.fa-plus
+      a.btn.btn-default(
+        ng-if="vm.canImport"
+        ng-click="vm.openImport()"
+        title="{{ 'datacenter.import.BUTTON' | translate }}"
+        aria-label="{{ 'datacenter.import.BUTTON' | translate }}"
+      )
+        i.fa.fa-upload
       a.btn.btn-default(ng-click="vm.list.refresh.now()")
         i.fa.fa-refresh
     ul.nav.nav-tabs.dc-tabs

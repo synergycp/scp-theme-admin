@@ -271,6 +271,8 @@
       "LINE": "Line",
       "STATUS": "Status",
       "MESSAGES": "Messages"
-    }
+    },
+    "BUTTON": "Import CSV",
+    "CLOSE": "Close"
   }
 }

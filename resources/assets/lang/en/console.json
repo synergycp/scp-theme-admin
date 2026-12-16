@@ -13,6 +13,9 @@
         "NAME": "Name",
         "HEALTH": "Health",
         "HOSTNAME": "Hostname",
+        "CERTIFICATE_EXPIRES": "Certificate Expires",
+        "VERSION": "Version",
+        "LAST_CHECKED": "Last Checked",
         "ACTIONS": "Actions"
       }
     },

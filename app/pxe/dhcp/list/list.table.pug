@@ -3,7 +3,9 @@ extends /resources/angle/pug/table-checkable
 block headings
     th(translate="pxe.dhcp.list.heading.NAME")
     th(translate="pxe.dhcp.list.heading.API_URL")
+    th(translate="pxe.dhcp.list.heading.CERTIFICATE_EXPIRES")
     th(translate="pxe.dhcp.list.heading.VERSION")
+    th(translate="pxe.dhcp.list.heading.LAST_CHECKED")
 
 block columns
     td
@@ -21,6 +23,18 @@ block columns
         translate="pxe.dhcp.list.HTTPS_PENDING"
         uib-tooltip="{{ row.http.https.error }}"
         )
+    td
+        span(
+        ng-if="row.http.https.in_use && row.http.https.certificate.expires_at"
+        ng-class="{'text-warning': table.certificateNeedsAttention(row)}"
+        uib-tooltip="{{ row.http.https.certificate.error }}"
+        )
+            span(date="row.http.https.certificate.expires_at" format="mediumDate")
+            |  
+            i.fa.fa-exclamation-triangle(
+            ng-if="table.certificateNeedsAttention(row)"
+            )
     td(
     ng-bind="row.health.version || '—'"
     )
+    td(date="row.health.health_checked_at")

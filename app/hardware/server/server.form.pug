@@ -297,6 +297,29 @@ div.relative(
           ng-model="control.input.admin.password"
           name="control-{{ controlIndex }}.admin.password"
         )
+  div(ng-if="control.type.selected.supports.kvm")
+    +label("server.form.control.certificate.LABEL")
+      +checkbox("server.form.control.certificate.TRUST")(
+        ng-model="control.input.trust_certificate_on_first_use"
+      )
+      div(ng-if="control.id && control.input.trust_certificate_on_first_use")
+        div(ng-if="control.original.certificate")
+          p.form-control-static
+            code {{ control.original.certificate.fingerprint }}
+            br
+            small.text-muted(
+              ng-if="control.original.certificate.recorded_at",
+              translate="server.form.control.certificate.RECORDED",
+              translate-value-date="{{ control.original.certificate.recorded_at.unix * 1000 | date:'medium' }}"
+            )
+          +checkbox("server.form.control.certificate.RESET")(
+            ng-model="control.input.reset_certificate"
+          )
+        p.form-control-static.text-muted(
+          ng-if="!control.original.certificate",
+          translate="server.form.control.certificate.NOT_RECORDED"
+        )
+      p.help-block(translate="server.form.control.certificate.HELP_TEXT")
 
   +label("server.form.control.client.LABEL")(ng-if="control.type.selected.supports.client_user")
     .row

@@ -585,6 +585,13 @@
             (form[controlPrefix + "port_forwarding_type"] || {}).$dirty
               ? control.input.port_forwarding_type
               : undefined,
+          trust_certificate_on_first_use:
+            serverForm.alwaysDirty ||
+            control.input.trust_certificate_on_first_use !==
+              ((control.original || {}).trust_certificate_on_first_use !== false)
+              ? control.input.trust_certificate_on_first_use
+              : undefined,
+          reset_certificate: control.input.reset_certificate ? true : undefined,
         };
 
         if (!_(data).values().reject(isUndefined).value().length) {

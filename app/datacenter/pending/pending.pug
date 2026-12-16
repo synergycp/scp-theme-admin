@@ -1,47 +1,105 @@
-.content-heading(translate="datacenter.pending.TITLE")
+style.
+  .pp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .pp-head h3 { margin: 0; font-size: 24px; font-weight: 500; }
+  .pp-head .text-muted { font-size: 14px; }
+  .pp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pp-search { position: relative; }
+  .pp-search .fa { position: absolute; left: 11px; top: 50%; margin-top: -7px; color: #909fa7; }
+  .pp-search .form-control { width: 240px; padding-left: 32px; border-radius: 18px; }
+  .pp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pp-chip { border: 1px solid #dde3e9; background: #fff; border-radius: 18px; padding: 6px 14px; font-size: 13px; color: #3a3f51; }
+  .pp-chip:hover { border-color: #b8c4cf; }
+  .pp-chip.active { background: #233141; border-color: #233141; color: #fff; }
+  .pp-chip b { margin-right: 4px; }
+  .pp-group .panel-heading { display: flex; align-items: center; gap: 10px; }
+  .pp-group .panel-title { font-size: 16px; font-weight: 500; }
+  .pp-table { margin: 0; table-layout: fixed; min-width: 620px; }
+  .pp-table th:nth-child(4) { width: 230px; }
+  .pp-table > thead > tr > th { font-size: 12px; font-weight: 500; color: #6b7a88; border-bottom-width: 1px; }
+  .pp-table > tbody > tr > td { vertical-align: middle; padding-top: 10px; padding-bottom: 10px; }
+  .pp-table > tbody > tr > td:first-child { border-left: 3px solid transparent; }
+  .pp-table > tbody > tr.pp-late > td:first-child { border-left-color: #d9363e; }
+  .pp-sub { font-size: 12.5px; color: #6b7a88; margin-top: 2px; }
+  .pp-sub .fa { margin-right: 3px; }
+  .pp-pill { display: inline-block; border-radius: 10px; padding: 2px 9px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .pp-overdue { background: #fde4e4; color: #a3201f; }
+  .pp-soon { background: #fff1dc; color: #8a4b00; }
+  .pp-later { background: #e8eef5; color: #34495e; }
+  .pp-none { background: #f0f2f4; color: #5d6b7a; }
+  .pp-actions .btn .fa-check { color: #2e7d32; }
+
+.pp-head
+  div
+    h3(translate="datacenter.pending.TITLE")
+    .text-muted(ng-if="vm.loaded && vm.groups.length")
+      | {{ 'datacenter.pending.SUMMARY' | translate:{count: vm.summary.all, groups: vm.matching} }}
+  .pp-tools(ng-if="vm.groups.length")
+    .pp-search
+      i.fa.fa-search
+      input.form-control#pending-dc-search(
+        type="search"
+        ng-model="vm.search"
+        ng-change="vm.apply()"
+        ng-model-options="{debounce: 150}"
+        placeholder="{{ 'datacenter.pending.SEARCH' | translate }}"
+        aria-label="{{ 'datacenter.pending.SEARCH' | translate }}"
+      )
+    .pp-chips
+      button.pp-chip(
+        type="button"
+        ng-repeat="key in vm.buckets"
+        ng-if="key === 'all' || vm.summary[key] || vm.filter === key"
+        ng-class="{active: vm.filter === key}"
+        ng-click="vm.setFilter(key)"
+      )
+        b(ng-bind="vm.summary[key] || 0")
+        span(translate="datacenter.pending.filter.{{ key }}")
 
 p.text-muted(ng-if="vm.loaded && !vm.groups.length" translate="datacenter.pending.EMPTY")
 
-.panel.panel-default(ng-repeat="group in vm.groups")
+.panel.panel-default.pp-group(ng-repeat="group in vm.groups" ng-if="group.shown.length")
   .panel-heading
-    h3.panel-title
-      | {{ group.name }}
-      small.text-muted  · {{ 'datacenter.pending.COUNT' | translate:{count: group.rows.length} }}
-  table.table.table-striped.table-hover
-    thead
-      tr
-        th(translate="datacenter.pending.heading.WHAT")
-        th(translate="datacenter.pending.heading.RACK")
-        th(translate="datacenter.pending.heading.POSITION")
-        th(translate="datacenter.pending.heading.DEVICE")
-        th(translate="datacenter.pending.heading.EXPECTED")
-        th(translate="datacenter.pending.heading.REFERENCE")
-        th
-    tbody
-      tr(ng-repeat="row in group.rows")
-        td
-          strong(ng-bind="row.label")
-          div: small.text-muted(ng-bind="row.kind === 'rack' ? ('datacenter.pending.RACK' | translate) : (row.type | dcimType)")
-        td
-          | {{ row.rack.name }}
-          small.text-muted(ng-if="row.rack.row")  · {{ 'datacenter.elevation.ROW' | translate:{row: row.rack.row} }}
-        td(ng-bind="vm.where(row)")
-        td
-          span(ng-if="row.device && row.device.hidden") {{ 'datacenter.elevation.NO_ACCESS' | translate:{type: (row.device.type | dcimType)} }}
-          span(ng-if="row.device && !row.device.hidden" ng-bind="row.device.name")
-          span.text-muted(ng-if="!row.device") —
-        td
-          | {{ row.expected_on || '—' }}
-          div
-            span.label(ng-class="row.overdue ? 'label-danger' : 'label-default'" ng-bind="vm.etaLabel(row)")
-        td(ng-bind="row.reference || '—'")
-        td.text-right.text-nowrap
-          .btn-group.btn-group-sm
-            button.btn.btn-default(type="button" ng-click="vm.show(row)" translate="datacenter.pending.SHOW")
-            button.btn.btn-default(type="button" ng-if="vm.canEdit" ng-click="vm.edit(row)" translate="datacenter.pending.EDIT")
-            button.btn.btn-success(
-              type="button"
-              ng-if="vm.canEdit && row.type !== 'reservation'"
-              ng-click="vm.markInstalled(row)"
-              translate="datacenter.pending.MARK_INSTALLED"
-            )
+    h3.panel-title(ng-bind="group.name")
+    span.text-muted.small {{ 'datacenter.pending.COUNT' | translate:{count: group.rows.length} }}
+    span.pp-pill.pp-overdue(ng-if="group.overdue")
+      | {{ 'datacenter.pending.GROUP_OVERDUE' | translate:{count: group.overdue} }}
+  .table-responsive
+    table.table.table-hover.pp-table
+      thead
+        tr
+          th(translate="datacenter.pending.heading.WHAT")
+          th(translate="datacenter.pending.heading.LOCATION")
+          th(translate="datacenter.pending.heading.EXPECTED")
+          th
+      tbody
+        tr(ng-repeat="row in group.shown" ng-class="{'pp-late': row.eta === 'overdue'}")
+          td
+            strong(ng-bind="row.label")
+            .pp-sub
+              span(ng-bind="row.kind === 'rack' ? ('datacenter.pending.RACK' | translate) : (row.type | dcimType)")
+              span(ng-if="row.reference")  · {{ 'datacenter.pending.REF' | translate:{ref: row.reference} }}
+            .pp-sub(ng-if="row.device")
+              i.fa.fa-link
+              span(ng-if="row.device.hidden") {{ 'datacenter.elevation.NO_ACCESS' | translate:{type: (row.device.type | dcimType)} }}
+              span(ng-if="!row.device.hidden" ng-bind="row.device.name")
+          td
+            a(href="" ng-click="vm.show(row)" title="{{ 'datacenter.pending.SHOW' | translate }}") {{ row.rack.name }}
+            span.text-muted(ng-if="row.rack.row")  · {{ 'datacenter.elevation.ROW' | translate:{row: row.rack.row} }}
+            .pp-sub(ng-bind="vm.where(row)")
+          td
+            span.pp-pill(ng-class="'pp-' + row.eta" ng-bind="vm.etaLabel(row)")
+            .pp-sub(ng-if="row.date") {{ row.date | date:'MMM d, y' }}
+          td.text-right.text-nowrap.pp-actions
+            .btn-group.btn-group-sm(ng-if="vm.canEdit")
+              button.btn.btn-default(type="button" ng-click="vm.edit(row)")
+                i.fa.fa-pencil
+                |  {{ 'datacenter.pending.EDIT' | translate }}
+              button.btn.btn-default(
+                type="button"
+                ng-if="row.type !== 'reservation'"
+                ng-click="vm.markInstalled(row)"
+              )
+                i.fa.fa-check
+                |  {{ 'datacenter.pending.MARK_INSTALLED' | translate }}
+
+p.text-muted(ng-if="vm.loaded && vm.groups.length && !vm.summary[vm.filter]" translate="datacenter.pending.NO_MATCH")

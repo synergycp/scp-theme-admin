@@ -214,11 +214,8 @@
     "COUNT": "{{count}} pending",
     "heading": {
       "WHAT": "What",
-      "RACK": "Rack",
-      "POSITION": "Position",
-      "DEVICE": "Device",
-      "EXPECTED": "Expected",
-      "REFERENCE": "Reference"
+      "LOCATION": "Location",
+      "EXPECTED": "Expected"
     },
     "RACK": "Rack",
     "WHOLE_RACK": "whole rack",
@@ -229,7 +226,19 @@
     "SHOW": "Show in rack",
     "EDIT": "Edit",
     "MARK_INSTALLED": "Mark installed",
-    "INSTALLED": "{{name}} marked installed."
+    "INSTALLED": "{{name}} marked installed.",
+    "SUMMARY": "{{count}} pending across {{groups}} datacenter(s)",
+    "GROUP_OVERDUE": "{{count}} overdue",
+    "REF": "ref. {{ref}}",
+    "NO_MATCH": "Nothing pending matches this search or filter.",
+    "filter": {
+      "all": "All",
+      "overdue": "Overdue",
+      "soon": "Next 7 days",
+      "later": "Later",
+      "none": "No date"
+    },
+    "SEARCH": "Search datacenter…"
   },
   "location": {
     "TITLE": "Location",

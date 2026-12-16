@@ -305,7 +305,7 @@ div.relative(
       div(ng-if="control.id && control.input.trust_certificate_on_first_use")
         div(ng-if="control.original.certificate")
           p.form-control-static
-            code {{ control.original.certificate.fingerprint }}
+            code(style="white-space: normal; word-break: break-all;") {{ control.original.certificate.fingerprint }}
             br
             small.text-muted(
               ng-if="control.original.certificate.recorded_at",

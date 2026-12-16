@@ -1,0 +1,30 @@
+.dc-cards
+  .dc-card.panel(
+    ng-repeat="dc in vm.list.items track by dc.id"
+    ui-sref="app.datacenter.rack.list({datacenter: dc.id})"
+  )
+    .dc-thumb
+      dcim-dc-thumb(racks="vm.racksByDc[dc.id]")
+    .panel-body
+      .dc-name
+        a(ui-sref="app.datacenter.dc.view({id: dc.id})" ng-bind="dc.name" ng-click="$event.stopPropagation()")
+        span(ng-bind="dc.city")
+      .text-muted.small(ng-bind="dc.address || ' '")
+      .dc-stats
+        .dc-stat
+          .v(ng-bind="dc.rack_count")
+          .l(translate="datacenter.dc.list.heading.RACKS")
+        .dc-stat
+          .v(ng-bind="dc.servers_placed")
+          .l(translate="datacenter.dc.cards.SERVERS")
+        .dc-stat
+          .v {{ vm.usedPct(dc) }}%
+          .l(translate="datacenter.dc.list.heading.U_USED")
+      .progress.progress-xs.dc-progress
+        .progress-bar(ng-style="{width: vm.usedPct(dc) + '%'}")
+      .small.text-muted.mt-sm(ng-if="dc.units_pending")
+        | {{ 'datacenter.dc.cards.RESERVED' | translate:{u: dc.units_pending} }}
+        span(ng-if="vm.pendingByDc[dc.id]")
+          |  ·
+          a(ui-sref="app.datacenter.pending({datacenter: dc.id})" ng-click="$event.stopPropagation()")
+            |  {{ 'datacenter.dc.cards.PENDING_ITEMS' | translate:{count: vm.pendingByDc[dc.id]} }}

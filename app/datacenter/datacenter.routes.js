@@ -22,7 +22,7 @@
         template: helper.dummyTemplate,
       })
       .state('app.datacenter.dc.list', {
-        url: '?q',
+        url: '?q&view',
         title: 'Datacenters',
         controller: 'DatacenterIndexCtrl as vm',
         reloadOnSearch: false,

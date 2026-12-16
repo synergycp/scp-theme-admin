@@ -38,6 +38,14 @@
         "PLACEHOLDER": "Optional street address"
       },
       "SUBMIT": "Save"
+    },
+    "cards": {
+      "TAB_TABLE": "Table",
+      "TAB_CARDS": "Visual",
+      "SERVERS": "Servers",
+      "RESERVED": "{{u}}U reserved",
+      "PENDING_ITEMS": "{{count}} pending item(s)",
+      "NO_RACKS": "No racks yet"
     }
   },
   "rack": {

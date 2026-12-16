@@ -2,13 +2,41 @@ extends /resources/angle/pug/list-page
 include /resources/angle/pug/mixins/list
 
 block list
+  style.
+    .dc-tabs { padding: 0 15px; }
+    .dc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 15px; background: #f5f7fa; }
+    .dc-card { margin: 0; cursor: pointer; overflow: hidden; transition: box-shadow .15s; }
+    .dc-card:hover { box-shadow: 0 6px 12px rgba(0, 0, 0, .15); }
+    .dc-thumb { padding: 12px; border-bottom: 1px solid #eee; display: grid; place-items: center; }
+    .dc-thumb-svg { width: 100%; max-width: 360px; height: auto; display: block; }
+    .dc-thumb .rk { cursor: pointer; }
+    .dc-thumb .rk:hover rect:first-child { stroke-width: 2; }
+    .dc-name { font-size: 16px; font-weight: 700; }
+    .dc-name span { color: #909FA7; font-weight: 400; font-size: 13.5px; margin-left: 8px; }
+    .dc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .dc-stat { background: #fafbfc; border: 1px solid #eee; border-radius: 4px; padding: 8px 10px; }
+    .dc-stat .v { font-family: "Roboto Mono", monospace; font-size: 17px; font-weight: 700; color: #3a3f51; }
+    .dc-stat .l { font-size: 11px; color: #909FA7; text-transform: uppercase; letter-spacing: .05em; }
+    .dc-progress { margin: 10px 0 0; }
+    .dc-progress .progress-bar { background: #233141; }
+
   list.panel.panel-default(list="vm.list")
     list-header(text="datacenter.dc.list.TITLE")
       a.btn.btn-default(ng-click="vm.list.scrollToAnchor('datacenter-create-form')")
         i.fa.fa-plus
       a.btn.btn-default(ng-click="vm.list.refresh.now()")
         i.fa.fa-refresh
-    datacenter-table.border-top-table.scrollable-block
+    ul.nav.nav-tabs.dc-tabs
+      li(ng-class="{active: vm.view === 'table'}")
+        a(href="" ng-click="vm.setView('table')")
+          i.fa.fa-list
+          |  {{ 'datacenter.dc.cards.TAB_TABLE' | translate }}
+      li(ng-class="{active: vm.view === 'cards'}")
+        a(href="" ng-click="vm.setView('cards')")
+          i.fa.fa-th-large
+          |  {{ 'datacenter.dc.cards.TAB_CARDS' | translate }}
+    datacenter-table.border-top-table.scrollable-block(ng-if="vm.view === 'table'")
+    div(ng-if="vm.view === 'cards'" ng-include="'app/datacenter/dc/dc.cards.html'")
     list-footer
 
 block bottom-left

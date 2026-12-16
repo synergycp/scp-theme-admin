@@ -36,7 +36,7 @@
    *
    * @ngInject
    */
-  function DcimImportCtrl(ApiUpload) {
+  function DcimImportCtrl(ApiUpload, DcimDownload) {
     var vm = this;
 
     vm.downloadTemplate = downloadTemplate;
@@ -52,19 +52,8 @@
       vm.applied = false;
     };
 
-    // Blob + object URL built on click: Chrome silently drops some data: URL downloads.
     function downloadTemplate() {
-      var url = URL.createObjectURL(new Blob([TEMPLATE], {type: 'text/csv;charset=utf-8'}));
-      var link = document.createElement('a');
-
-      link.href = url;
-      link.download = 'dcim-import-template.csv';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(function () {
-        URL.revokeObjectURL(url);
-      }, 1000);
+      DcimDownload.save(TEMPLATE, 'dcim-import-template.csv');
     }
 
     function canApply() {

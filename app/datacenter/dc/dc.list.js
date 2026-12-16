@@ -34,13 +34,17 @@
   /**
    * @ngInject
    */
-  function DatacenterIndexCtrl(DatacenterList, Api, Permission, DcimImportModal, $scope, $state, $stateParams) {
+  function DatacenterIndexCtrl(DatacenterList, Api, Permission, DcimImportModal, DcimDownload, $scope, $state, $stateParams) {
     var vm = this;
 
     // CSV import lives in a modal next to "+"; needs write permission like the API.
     vm.canImport = false;
     vm.openImport = function () {
       DcimImportModal.open().then(vm.list.refresh.now);
+    };
+    // CSV of every rack (one row per U), narrowed by the list's search like the table.
+    vm.exportCsv = function () {
+      return DcimDownload.exportCsv({q: $state.params.q});
     };
     Permission.map().then(function (map) {
       vm.canImport = !!_.get(map, 'datacenter.racks.write');

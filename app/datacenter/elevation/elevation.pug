@@ -33,6 +33,9 @@ style.
             ng-if="vm.canEdit"
             translate="datacenter.elevation.EDIT_RACK"
           )
+          a.btn.btn-default.btn-xs.pull-right.mr-sm(ng-click="vm.exportCsv()")
+            i.fa.fa-file-excel-o
+            |  {{ 'datacenter.export.RACK' | translate }}
           | {{ 'datacenter.elevation.TITLE' | translate:{name: vm.rack.name} }}
           small.text-muted
             |  · {{ vm.rack.datacenter.name }}

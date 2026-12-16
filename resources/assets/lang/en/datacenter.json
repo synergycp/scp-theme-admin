@@ -274,5 +274,10 @@
     },
     "BUTTON": "Import CSV",
     "CLOSE": "Close"
+  },
+  "export": {
+    "BUTTON": "Export CSV (one row per U)",
+    "RACK": "Export CSV",
+    "FAILED": "Could not export the CSV."
   }
 }

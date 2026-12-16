@@ -11,11 +11,14 @@
    *
    * @ngInject
    */
-  function RackViewCtrl(Api, Permission, SlotModal, DcimOptions, Alert, $translate, $state, $stateParams, $timeout, $element) {
+  function RackViewCtrl(Api, Permission, SlotModal, DcimOptions, Alert, DcimDownload, $translate, $state, $stateParams, $timeout, $element) {
     var vm = this;
     var rackId = $stateParams.id;
 
     vm.rack = null;
+    vm.exportCsv = function () {
+      return DcimDownload.exportCsv({rack: vm.rack.id}, vm.rack.name);
+    };
     vm.items = [];
     vm.highlight = $stateParams.hl ? +$stateParams.hl : null;
     vm.canEdit = false;

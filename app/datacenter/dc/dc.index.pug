@@ -33,6 +33,12 @@ block list
         aria-label="{{ 'datacenter.import.BUTTON' | translate }}"
       )
         i.fa.fa-upload
+      a.btn.btn-default(
+        ng-click="vm.exportCsv()"
+        title="{{ 'datacenter.export.BUTTON' | translate }}"
+        aria-label="{{ 'datacenter.export.BUTTON' | translate }}"
+      )
+        i.fa.fa-file-excel-o
       a.btn.btn-default(ng-click="vm.list.refresh.now()")
         i.fa.fa-refresh
     ul.nav.nav-tabs.dc-tabs

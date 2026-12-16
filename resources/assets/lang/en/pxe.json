@@ -227,7 +227,9 @@
             "heading": {
                 "NAME": "Name",
                 "API_URL": "API URL",
-                "VERSION": "Version"
+                "CERTIFICATE_EXPIRES": "Certificate Expires",
+                "VERSION": "Version",
+                "LAST_CHECKED": "Last Checked"
             },
             "filter": {
                 "search": {

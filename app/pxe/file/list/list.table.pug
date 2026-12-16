@@ -14,6 +14,12 @@ block columns
       ui-sref="app.pxe.file.view({id: row.id})"
       ng-bind="row.name"
     )
+    |  
+    span.label.label-danger(
+      ng-if="row.health.sync_error"
+      translate="pxe.file.list.SYNC_FAILED"
+      uib-tooltip="{{ table.syncErrorText(row.health.sync_error) }}"
+    )
   td(
       ng-bind="row.group.name"
     )

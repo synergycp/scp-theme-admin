@@ -40,6 +40,8 @@
         password: '',
       },
       port_forwarding_type: control.portForwardingTypes.DISABLED,
+      trust_certificate_on_first_use: true,
+      reset_certificate: false,
     };
     control.type = Select('server/control/type');
 
@@ -59,6 +61,9 @@
       control.input.admin.username = response.admin_user;
       control.input.admin.password = response.admin_password;
       control.input.port_forwarding_type = response.port_forwarding_type;
+      control.input.trust_certificate_on_first_use = response.trust_certificate_on_first_use !== false;
+      // Resetting the recorded certificate is a one-off action, not a setting: don't repeat it on the next save.
+      control.input.reset_certificate = false;
 
       if (control.type.getSelected('id') != response.type.id) {
         control.type.selected = response.type;

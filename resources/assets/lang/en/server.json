@@ -155,6 +155,14 @@
         "LABEL": "Hostname",
         "PLACEHOLDER": "Hostname or IP Address"
       },
+      "certificate": {
+        "LABEL": "BMC Certificate",
+        "TRUST": "Trust the BMC's own certificate, recorded on first use",
+        "RECORDED": "SHA-256 fingerprint, recorded {{date}}",
+        "NOT_RECORDED": "Not recorded yet. It will be recorded the next time SynergyCP connects to this BMC over HTTPS.",
+        "RESET": "Reset recorded certificate on save",
+        "HELP_TEXT": "When launching KVM, SynergyCP signs in to the BMC only if it presents the recorded certificate. If the BMC's certificate was replaced (for example by a firmware update), KVM will not launch until you reset it; the new certificate is recorded on the next connection. Uncheck the first option only for a BMC with a certificate from a public certificate authority that matches its hostname."
+      },
       "admin": {
         "LABEL": "IPMI Admin",
         "username": {

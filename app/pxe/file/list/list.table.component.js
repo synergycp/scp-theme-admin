@@ -21,14 +21,20 @@
   /**
    * @ngInject
    */
-  function PxeFileTableCtrl() {
+  function PxeFileTableCtrl($translate) {
     var table = this;
+
+    var SYNC_ERRORS = {
+      host_key_mismatch: 'pxe.file.sync_error.HOST_KEY_MISMATCH',
+      host_key_not_recorded: 'pxe.file.sync_error.HOST_KEY_NOT_RECORDED',
+    };
 
     // Matches the application's health warning for file server certificates.
     var CERTIFICATE_WARN_DAYS = 14;
 
     table.$onInit = init;
     table.certificateNeedsAttention = certificateNeedsAttention;
+    table.syncErrorText = syncErrorText;
 
     ///////////
 
@@ -37,6 +43,13 @@
         showName: true,
         showActions: true,
       });
+    }
+
+    /**
+     * Why the parent file server's last sync to this file server failed.
+     */
+    function syncErrorText(error) {
+      return $translate.instant(SYNC_ERRORS[error] || 'pxe.file.sync_error.FAILED');
     }
 
     /**

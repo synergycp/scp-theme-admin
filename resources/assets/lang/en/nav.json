@@ -13,7 +13,8 @@
     "TITLE": "Datacenter",
     "DATACENTERS": "Datacenters",
     "RACKS": "Racks",
-    "PENDING": "Pending"
+    "PENDING": "Pending",
+    "FIND_SPACE": "Find space"
   },
   "pxe": {
     "TITLE": "OS Reloads"

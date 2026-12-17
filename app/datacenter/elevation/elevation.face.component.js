@@ -13,6 +13,7 @@
         items: '<',
         face: '@',
         highlight: '<',
+        slot: '<',
         canEdit: '<',
         onSelectRange: '&',
         onSelectItem: '&',
@@ -61,7 +62,7 @@
   /**
    * @ngInject
    */
-  function DcimElevationFaceCtrl($element, $scope, $translate, DcimGeometry, DCIM_UNIT_PX) {
+  function DcimElevationFaceCtrl($element, $scope, $translate, DcimGeometry, DCIM_UNIT_PX, DCIM_RAIL_PX) {
     tr = $translate.instant;
     var vm = this;
     var drag = null;
@@ -85,12 +86,15 @@
       var other = face === 'front' ? 'back' : 'front';
       var items = vm.items || [];
       var occ = DcimGeometry.occupied(items, face);
-      var s = '<svg class="dcim-elev" viewBox="0 0 ' + FW + ' ' + H + '" width="' + FW + '" height="' + H + '">';
+      var RP = DCIM_RAIL_PX;
+      var SW = FW + 2 * RP;
+      var s = '<svg class="dcim-elev" viewBox="0 0 ' + SW + ' ' + H + '" width="' + SW + '" height="' + H + '">';
 
       s += '<defs>' +
         '<pattern id="rh-' + face + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/></pattern>' +
         '<pattern id="pp-' + face + '" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#37474f" stroke-opacity=".18" stroke-width="2"/></pattern>' +
         '</defs>';
+      s += zeroU(items, face, n * UH + 2, RP) + '<g transform="translate(' + RP + ' 0)">';
       s += '<rect width="' + FW + '" height="' + H + '" fill="var(--dcim-rack-bg)"/>' +
         '<rect width="' + RAIL + '" height="' + H + '" fill="var(--dcim-rail)"/>' +
         '<rect x="' + (FW - RAIL) + '" width="' + RAIL + '" height="' + H + '" fill="var(--dcim-rail)"/>';
@@ -121,7 +125,7 @@
       });
 
       items.forEach(function (it) {
-        if (!(it.face === face || it.depth === 'full')) {
+        if (!(it.size > 0) || !(it.face === face || it.depth === 'full')) {
           return;
         }
         var iy = DcimGeometry.y(it.u, it.size, n);
@@ -146,6 +150,12 @@
           '</g>';
       });
 
+      // Proposed slot from Find space (?slot=): dashed outline on the face(s) it would occupy.
+      if (vm.slot && (vm.slot.face === face || vm.slot.depth === 'full')) {
+        var sy = DcimGeometry.y(vm.slot.u, vm.slot.size, n);
+        s += '<rect class="slot-proposal" x="' + (RAIL + 1) + '" y="' + (sy + 1) + '" width="' + (FW - 2 * RAIL - 2) + '" height="' + (vm.slot.size * UH - 2) + '" rx="2" fill="var(--dcim-select)" fill-opacity=".15" stroke="var(--dcim-select)" stroke-width="2" stroke-dasharray="6 3" pointer-events="none"/>';
+      }
+
       if (vm.rack.pending) {
         s += '<rect width="' + FW + '" height="' + H + '" fill="url(#pp-' + face + ')" pointer-events="none"/>' +
           '<rect x="1" y="1" width="' + (FW - 2) + '" height="' + (H - 2) + '" fill="none" stroke="var(--dcim-reservation)" stroke-width="2" stroke-dasharray="7 4" pointer-events="none"/>';
@@ -159,7 +169,32 @@
           '<text class="drag-label" x="' + FW / 2 + '" y="' + (dy + (b - a + 1) * UH / 2 + 4) + '" text-anchor="middle" pointer-events="none">' + (b - a + 1) + 'U · ' + DcimGeometry.range(a, b - a + 1) + '</text>';
       }
 
-      $element[0].innerHTML = s + '</svg>';
+      $element[0].innerHTML = s + '</g></svg>';
+    }
+
+    /**
+     * Left and right side-rail strips outside the U area; this face's 0U items split each strip top-down.
+     */
+    function zeroU(items, face, H, RP) {
+      var s = '';
+      ['left', 'right'].forEach(function (rail) {
+        var x = rail === 'left' ? 0 : FW + RP;
+        var here = items.filter(function (it) {
+          return it.size === 0 && it.face === face && it.rail === rail;
+        });
+        var h = here.length ? H / here.length : 0;
+        s += '<rect class="rail0" x="' + x + '" width="' + RP + '" height="' + H + '" fill="var(--dcim-rail)" fill-opacity=".5"/>';
+        here.forEach(function (it, k) {
+          var cy = k * h + h / 2;
+          s += '<g class="item zero-u' + (it.pending ? ' pending' : '') + (vm.highlight === it.id ? ' hl' : '') + '" data-id="' + it.id + '">' +
+            '<title>' + esc(label(it) + ' · 0U · ' + tr('datacenter.rail.' + rail)) + '</title>' +
+            '<rect class="body" x="' + (x + 2) + '" y="' + (k * h + 2) + '" width="' + (RP - 4) + '" height="' + (h - 4) + '" rx="2" fill="' + color(it.type) + '"/>' +
+            '<text class="it-name" text-anchor="middle" transform="translate(' + (x + RP / 2 + 3.5) + ' ' + cy + ') rotate(-90)">' + esc(trunc(label(it), Math.max(3, Math.floor(h / 7)))) + '</text>' +
+            '</g>';
+        });
+      });
+
+      return s;
     }
 
     function svgY(event) {
@@ -190,7 +225,8 @@
       });
 
       el.addEventListener('pointerdown', function (event) {
-        if (!vm.canEdit || event.button !== 0 || itemFrom(event.target) || !el.querySelector('svg')) {
+        var onRail = event.target.closest && event.target.closest('.rail0');
+        if (!vm.canEdit || event.button !== 0 || onRail || itemFrom(event.target) || !el.querySelector('svg')) {
           return;
         }
         var u = DcimGeometry.uAt(svgY(event), units());
@@ -258,6 +294,9 @@
       s += '<line x1="' + (PX + PW / 2) + '" x2="' + (PX + PW / 2) + '" y1="0" y2="' + H + '" stroke="#b0bec5" stroke-dasharray="2 3"/>';
 
       (vm.items || []).forEach(function (it) {
+        if (!(it.size > 0)) {
+          return;
+        }
         var iy = DcimGeometry.y(it.u, it.size, n);
         var x = it.depth === 'full' || it.face === 'front' ? PX + 1 : PX + PW / 2 + 1;
         var w = it.depth === 'full' ? PW - 2 : PW / 2 - 2;

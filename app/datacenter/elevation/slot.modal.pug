@@ -11,6 +11,10 @@ form(ng-submit="modal.submit()")
   .modal-body.form-horizontal
     .alert.alert-danger(ng-if="modal.error" ng-bind="modal.error")
 
+    +select("datacenter.slot.MOUNT", "slot-mount")(ng-model="modal.mount" ng-change="modal.onMountChange()" ng-disabled="modal.hiddenDevice")
+      option(value="u" translate="datacenter.slot.MOUNT_U")
+      option(value="zero" translate="datacenter.slot.MOUNT_ZERO")
+
     +select("datacenter.slot.TYPE", "slot-type")(
       ng-model="modal.input.type"
       ng-change="modal.onTypeChange()"
@@ -44,16 +48,24 @@ form(ng-submit="modal.submit()")
 
     +field("datacenter.slot.LABEL", "slot-name")(ng-model="modal.input.name" required)
 
-    +select("datacenter.slot.DEPTH", "slot-depth")(ng-model="modal.input.depth")
-      option(value="half" translate="datacenter.depth.LABEL_half")
-      option(value="full" translate="datacenter.depth.LABEL_full")
+    div(ng-if="modal.mount !== 'zero'")
+      +select("datacenter.slot.DEPTH", "slot-depth")(ng-model="modal.input.depth")
+        option(value="half" translate="datacenter.depth.LABEL_half")
+        option(value="full" translate="datacenter.depth.LABEL_full")
 
     +select("datacenter.slot.FACE", "slot-face")(ng-model="modal.input.face")
       option(value="front" translate="datacenter.face.LABEL_front")
       option(value="back" translate="datacenter.face.LABEL_back")
 
-    +field("datacenter.slot.U", "slot-u")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.u" required)
-    +field("datacenter.slot.SIZE", "slot-size")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.size" required)
+    div(ng-if="modal.mount === 'zero'")
+      +select("datacenter.slot.RAIL", "slot-rail")(
+        ng-model="modal.input.rail"
+        ng-options="rail as ('datacenter.rail.LABEL_' + rail | translate) for rail in modal.rails"
+      )
+
+    div(ng-if="modal.mount !== 'zero'")
+      +field("datacenter.slot.U", "slot-u")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.u" required)
+      +field("datacenter.slot.SIZE", "slot-size")(type="number" min="1" max="{{ modal.rack.units }}" ng-model="modal.input.size" required)
     +field("datacenter.slot.POWER", "slot-power")(
       type="number"
       min="0"
@@ -74,6 +86,9 @@ form(ng-submit="modal.submit()")
         placeholder="{{ 'datacenter.slot.REFERENCE_PLACEHOLDER' | translate }}"
       )
 
+  .modal-body.pt0(ng-if="modal.overBudget()")
+    .alert.alert-warning.mb0
+      | {{ 'datacenter.power.OVER_BUDGET_WARNING' | translate:{rack: modal.rack.name, watts: modal.overBudget(), budget: modal.rack.stats.power_budget_watts} }}
   .modal-footer
     button.btn.btn-danger.pull-left(
       type="button"

@@ -11,6 +11,7 @@ block headings
   th(translate="datacenter.rack.list.heading.SERVERS")
   th(translate="datacenter.rack.list.heading.SWITCHES")
   th(translate="datacenter.rack.list.heading.PENDING")
+  th(translate="datacenter.power.COLUMN")
   th(translate="datacenter.rack.list.heading.ACTIONS")
 
 block columns
@@ -32,6 +33,8 @@ block columns
   td(ng-bind="row.stats.servers")
   td(ng-bind="row.stats.switches")
   td(ng-bind="row.stats.pending")
+  td(style="min-width: 140px")
+    dcim-power-bar(committed="row.stats.power_committed_watts" budget="row.stats.power_budget_watts")
   td
     .btn-group.btn-group-xs
       a.btn.btn-default(ui-sref="app.datacenter.rack.view({id: row.id})") view

@@ -3,9 +3,11 @@
 
   // Template download: the column header (contract of POST datacenter/import) plus two example rows.
   var TEMPLATE = [
-    'datacenter,rack,rack_units,row,u,size,depth,face,type,name,device,power_watts,pending,expected_on,reference',
-    'ASH1,A-01,42,A,10,2,full,front,server,web-01,web-01,350,no,,',
-    'ASH1,A-01,42,A,42,1,half,front,patch,PP-A01,,,yes,2027-01-15,PO-123',
+    'datacenter,rack,rack_units,row,u,size,depth,face,type,name,device,power_watts,pending,expected_on,reference,rail',
+    'ASH1,A-01,42,A,10,2,full,front,server,web-01,web-01,350,no,,,',
+    'ASH1,A-01,42,A,42,1,half,front,patch,PP-A01,,,yes,2027-01-15,PO-123,',
+    // 0U (side rail): size 0, empty u and depth, rail left/right.
+    'ASH1,A-01,42,A,,0,,back,pdu,PDU-A,,40,no,,,left',
   ].join('\r\n') + '\r\n';
 
   angular

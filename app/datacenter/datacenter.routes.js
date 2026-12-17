@@ -47,7 +47,7 @@
         templateUrl: helper.basepath('datacenter/rack/rack.index.html'),
       })
       .state('app.datacenter.rack.view', {
-        url: '/:id?hl',
+        url: '/:id?hl&slot&place',
         title: 'Rack',
         controller: 'RackViewCtrl as vm',
         reloadOnSearch: false,
@@ -59,6 +59,13 @@
         controller: 'DcimPendingCtrl as vm',
         reloadOnSearch: false,
         templateUrl: helper.basepath('datacenter/pending/pending.html'),
+      })
+      .state('app.datacenter.find-space', {
+        url: '/find-space?size&depth&face&watts&datacenter&city',
+        title: 'Find space',
+        controller: 'DcimFindSpaceCtrl as vm',
+        reloadOnSearch: false,
+        templateUrl: helper.basepath('datacenter/search/search.html'),
       })
       .state('app.datacenter.rack.edit', {
         url: '/:id/edit',

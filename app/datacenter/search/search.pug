@@ -1,0 +1,75 @@
+.panel.panel-default
+  .panel-heading
+    h3.panel-title(translate="datacenter.search.TITLE")
+  .panel-body
+    p.text-muted(translate="datacenter.search.HELP")
+    form.form-inline(ng-submit="vm.search()")
+      .form-group.mr-sm
+        label.mr-sm(for="fs-size" translate="datacenter.search.SIZE")
+        input#fs-size.form-control(type="number" min="1" max="60" ng-model="vm.input.size" required style="width: 80px")
+      .form-group.mr-sm
+        label.mr-sm(for="fs-depth" translate="datacenter.search.DEPTH")
+        select#fs-depth.form-control(ng-model="vm.input.depth")
+          option(value="full" translate="datacenter.depth.LABEL_full")
+          option(value="half" translate="datacenter.depth.LABEL_half")
+      .form-group.mr-sm(ng-if="vm.input.depth === 'half'")
+        label.mr-sm(for="fs-face" translate="datacenter.search.FACE")
+        select#fs-face.form-control(ng-model="vm.input.face")
+          option(value="") {{ 'datacenter.search.ANY_FACE' | translate }}
+          option(value="front" translate="datacenter.face.LABEL_front")
+          option(value="back" translate="datacenter.face.LABEL_back")
+      .form-group.mr-sm
+        label.mr-sm(for="fs-watts" translate="datacenter.search.WATTS")
+        input#fs-watts.form-control(
+          type="number"
+          min="0"
+          ng-model="vm.input.watts"
+          placeholder="{{ 'datacenter.slot.POWER_PLACEHOLDER' | translate }}"
+          style="width: 110px"
+        )
+      .form-group.mr-sm
+        label.mr-sm(for="fs-site" translate="datacenter.search.SITE")
+        select#fs-site.form-control(
+          ng-model="vm.input.site"
+          ng-options="s.value as s.label group by s.group for s in vm.sites"
+        )
+          option(value="") {{ 'datacenter.search.ANY_SITE' | translate }}
+      button.btn.btn-primary(type="submit" ng-disabled="vm.loading")
+        i.fa.fa-search
+        |  {{ 'datacenter.search.SUBMIT' | translate }}
+
+  table.table.table-striped.mb0(ng-if="vm.results.length")
+    thead
+      tr
+        th(translate="datacenter.search.heading.DATACENTER")
+        th(translate="datacenter.search.heading.RACK")
+        th(translate="datacenter.search.heading.SLOT")
+        th(translate="datacenter.search.heading.FREE_U")
+        th(translate="datacenter.search.heading.POWER")
+        th
+    tbody
+      tr(ng-repeat="c in vm.results")
+        td {{ c.datacenter.name }} #[small.text-muted {{ c.datacenter.city }}]
+        td {{ c.rack.name }} #[small.text-muted(ng-if="c.rack.row") · {{ c.rack.row }}]
+        td(ng-bind="vm.slotLabel(c.slot)")
+        td {{ c.free_units }} / {{ c.rack.units }}
+        td(style="min-width: 160px")
+          dcim-power-bar(committed="c.power.committed_watts" budget="c.power.budget_watts")
+          small(ng-if="c.power.free_after_watts !== null")
+            | {{ 'datacenter.search.FREE_AFTER' | translate:{watts: c.power.free_after_watts} }}
+        td.text-right
+          .btn-group.btn-group-xs
+            a.btn.btn-default(
+              ui-sref="app.datacenter.rack.view({id: c.rack.id, slot: vm.slotParam(c)})"
+              translate="datacenter.search.SHOW"
+            )
+            a.btn.btn-primary(
+              ng-if="vm.canPlace"
+              ui-sref="app.datacenter.rack.view({id: c.rack.id, slot: vm.slotParam(c), place: 1})"
+              translate="datacenter.search.PLACE"
+            )
+
+  .panel-body(ng-if="vm.results && !vm.results.length")
+    p.mb0(translate="datacenter.search.NONE")
+    p.text-muted.small.mb0(ng-if="vm.mostExcludedBy()")
+      | {{ 'datacenter.search.MOSTLY_' + (vm.mostExcludedBy() | uppercase) | translate }}

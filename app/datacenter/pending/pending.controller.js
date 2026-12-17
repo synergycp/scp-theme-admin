@@ -117,6 +117,10 @@
     }
 
     function where(row) {
+      if (row.kind === 'item' && row.size === 0) {
+        return '0U · ' + $translate.instant('datacenter.rail.' + row.rail) + ' · ' + $translate.instant('datacenter.face.' + row.face);
+      }
+
       return row.kind === 'rack'
         ? $translate.instant('datacenter.pending.WHOLE_RACK')
         : DcimGeometry.range(row.u, row.size) + ' · ' + $translate.instant('datacenter.face.' + row.face) +

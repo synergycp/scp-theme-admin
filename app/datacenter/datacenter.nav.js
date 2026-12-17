@@ -18,6 +18,11 @@
     sref: 'app.datacenter.pending',
   };
 
+  var FIND_SPACE = {
+    translate: 'nav.datacenter.FIND_SPACE',
+    sref: 'app.datacenter.find-space',
+  };
+
   /**
    * @ngInject
    */
@@ -45,6 +50,7 @@
         group.item(DATACENTERS);
         group.item(RACKS);
         group.item(PENDING);
+        group.item(FIND_SPACE);
       }
     }
 
@@ -52,6 +58,7 @@
       group.remove(DATACENTERS);
       group.remove(RACKS);
       group.remove(PENDING);
+      group.remove(FIND_SPACE);
     }
   }
 })();

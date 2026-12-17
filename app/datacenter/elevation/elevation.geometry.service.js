@@ -4,6 +4,8 @@
   angular
     .module('app.datacenter')
     .constant('DCIM_UNIT_PX', 20)
+    // Width of the side-rail strip where 0U items (size 0) are drawn.
+    .constant('DCIM_RAIL_PX', 18)
     .factory('DcimGeometry', DcimGeometryFactory)
     ;
 
@@ -23,8 +25,9 @@
       range: range,
     };
 
+    // 0U items (size 0) sit on a side rail and never take U space.
     function covers(item, face) {
-      return item.depth === 'full' || item.face === face;
+      return item.size > 0 && (item.depth === 'full' || item.face === face);
     }
 
     function occupied(items, face) {
@@ -45,7 +48,7 @@
       var top = candidate.u + candidate.size - 1;
 
       return _.find(items, function (other) {
-        if (candidate.id && other.id === candidate.id) {
+        if (!(candidate.size > 0) || !(other.size > 0) || (candidate.id && other.id === candidate.id)) {
           return false;
         }
         var overlaps = !(top < other.u || candidate.u > other.u + other.size - 1);

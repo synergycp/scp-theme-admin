@@ -11,6 +11,7 @@ block headings
   th(translate="datacenter.dc.list.heading.SERVERS")
   th(translate="datacenter.dc.list.heading.U_USED")
   th(translate="datacenter.dc.list.heading.PENDING")
+  th(translate="datacenter.power.COLUMN")
   th(translate="datacenter.dc.list.heading.ACTIONS")
 
 block columns
@@ -27,6 +28,14 @@ block columns
     span(ng-if="row.units_total") {{ (100 * row.units_used / row.units_total) | number:0 }}%
     span.text-muted(ng-if="!row.units_total") —
   td(ng-bind="row.units_pending")
+  td(style="min-width: 140px")
+    //- Compare like with like: committed watts of the budgeted racks only (budget − free).
+    dcim-power-bar(
+      committed="row.rack_count > row.racks_without_budget ? row.power_budget_watts - row.power_free_watts : row.power_committed_watts"
+      budget="row.rack_count > row.racks_without_budget ? row.power_budget_watts : null"
+    )
+    small.text-muted(ng-if="row.racks_without_budget")
+      | {{ 'datacenter.power.RACKS_WITHOUT_BUDGET' | translate:{count: row.racks_without_budget} }}
   td
     .btn-group.btn-group-xs
       a.btn.btn-default(

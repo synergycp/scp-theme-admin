@@ -22,6 +22,12 @@
           .l(translate="datacenter.dc.list.heading.U_USED")
       .progress.progress-xs.dc-progress
         .progress-bar(ng-style="{width: vm.usedPct(dc) + '%'}")
+      .small.mt-sm(ng-if="dc.rack_count > dc.racks_without_budget")
+        | {{ 'datacenter.power.COLUMN' | translate }}:
+        //- Committed watts of the budgeted racks only (budget − free), so the bar compares like with like.
+        dcim-power-bar(committed="dc.power_budget_watts - dc.power_free_watts" budget="dc.power_budget_watts")
+      .small.text-muted(ng-if="dc.racks_without_budget")
+        | {{ 'datacenter.power.RACKS_WITHOUT_BUDGET' | translate:{count: dc.racks_without_budget} }}
       .small.text-muted.mt-sm(ng-if="dc.units_pending")
         | {{ 'datacenter.dc.cards.RESERVED' | translate:{u: dc.units_pending} }}
         span(ng-if="vm.pendingByDc[dc.id]")

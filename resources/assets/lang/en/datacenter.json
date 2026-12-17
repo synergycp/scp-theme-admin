@@ -125,7 +125,8 @@
     "shelf": "Shelf",
     "drawer": "Drawer",
     "blank": "Blank",
-    "reservation": "Reservation"
+    "reservation": "Reservation",
+    "cable": "Cable manager"
   },
   "depth": {
     "half": "half",
@@ -176,7 +177,8 @@
       "SAVE": "Save status",
       "MARK_INSTALLED": "Mark rack installed",
       "INSTALLED": "Rack marked installed."
-    }
+    },
+    "ADD_ZERO_U": "0U item"
   },
   "slot": {
     "TITLE_ADD": "Add to rack {{name}}",
@@ -201,7 +203,11 @@
     "REMOVE": "Remove from rack",
     "CANCEL": "Cancel",
     "SAVE": "Save",
-    "SAVE_FAILED": "Could not save this slot."
+    "SAVE_FAILED": "Could not save this slot.",
+    "MOUNT": "Mount",
+    "MOUNT_U": "In U space",
+    "MOUNT_ZERO": "0U (side rail)",
+    "RAIL": "Rail"
   },
   "suggestions": {
     "TITLE": "Suggestions",
@@ -279,5 +285,46 @@
     "BUTTON": "Export CSV (one row per U)",
     "RACK": "Export CSV",
     "FAILED": "Could not export the CSV."
+  },
+  "power": {
+    "COLUMN": "Power",
+    "NO_BUDGET": "No power budget set for this rack",
+    "USED": "Installed",
+    "PENDING_PART": "{{watts}} W pending",
+    "FREE": "Free",
+    "ITEMS_WITHOUT_POWER": "{{count}} item(s) have no power draw set",
+    "RACKS_WITHOUT_BUDGET": "{{count}} rack(s) have no budget",
+    "OVER_BUDGET_WARNING": "This puts {{rack}} at {{watts}} W of {{budget}} W."
+  },
+  "search": {
+    "TITLE": "Find space",
+    "HELP": "Racks where a device of this height, depth and power fits, with the lowest free slot in each. Nothing is reserved until you place it.",
+    "SIZE": "Height (U)",
+    "DEPTH": "Depth",
+    "FACE": "Face",
+    "ANY_FACE": "Any",
+    "WATTS": "Power (W)",
+    "SITE": "Site",
+    "ANY_SITE": "All datacenters",
+    "SUBMIT": "Search",
+    "heading": {
+      "DATACENTER": "Datacenter",
+      "RACK": "Rack",
+      "SLOT": "Slot",
+      "FREE_U": "Free U",
+      "POWER": "Power"
+    },
+    "FREE_AFTER": "{{watts}} W left after placing",
+    "SHOW": "Show in rack",
+    "PLACE": "Place here",
+    "NONE": "No rack fits these requirements.",
+    "MOSTLY_SPACE": "Most racks were ruled out by space.",
+    "MOSTLY_POWER": "Most racks were ruled out by power."
+  },
+  "rail": {
+    "left": "left rail",
+    "right": "right rail",
+    "LABEL_left": "Left",
+    "LABEL_right": "Right"
   }
 }

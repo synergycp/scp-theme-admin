@@ -11,7 +11,7 @@
    *
    * @ngInject
    */
-  function RackViewCtrl(Api, Permission, SlotModal, DcimOptions, Alert, DcimDownload, $translate, $state, $stateParams, $timeout, $element) {
+  function RackViewCtrl(Api, Permission, SlotModal, DcimOptions, Alert, DcimDownload, $translate, $state, $stateParams, $timeout, $element, $q) {
     var vm = this;
     var rackId = $stateParams.id;
 
@@ -21,6 +21,7 @@
     };
     vm.items = [];
     vm.highlight = $stateParams.hl ? +$stateParams.hl : null;
+    vm.slot = parseSlot($stateParams.slot);
     vm.canEdit = false;
     vm.maxUnits = null;
     vm.refresh = 0;
@@ -31,17 +32,21 @@
     vm.editItem = editItem;
     vm.selectRange = selectRange;
     vm.place = place;
+    vm.addZeroU = addZeroU;
     vm.applyHeight = applyHeight;
     vm.saveStatus = saveStatus;
     vm.markInstalled = markInstalled;
 
-    Permission.map().then(function (map) {
+    var perms = Permission.map().then(function (map) {
       vm.canEdit = !!_.get(map, 'datacenter.racks.write');
     });
     DcimOptions.get().then(function (options) {
       vm.maxUnits = options.max_units;
     });
-    load().then(scrollToHighlight);
+    $q.all([load(), perms]).then(function () {
+      scrollToHighlight();
+      openProposedSlot();
+    });
 
     function load() {
       return Api.one('rack/' + rackId).get().then(function (rack) {
@@ -57,6 +62,28 @@
       }).then(function (items) {
         vm.items = items;
         vm.refresh++;
+      });
+    }
+
+    // ?slot=u,size,depth,face[,watts] from Find space.
+    function parseSlot(param) {
+      var p = (param || '').split(',');
+      if (p.length < 4 || !(+p[0] >= 1) || !(+p[1] >= 1)) {
+        return null;
+      }
+
+      return {u: +p[0], size: +p[1], depth: p[2], face: p[3], power_watts: p[4] ? +p[4] : null};
+    }
+
+    // ?place=1: open the slot editor on the proposed slot; the outline goes once it is placed.
+    function openProposedSlot() {
+      if (!vm.slot || !$stateParams.place || !vm.canEdit) {
+        return;
+      }
+      SlotModal.open(vm.rack, vm.items, _.assign({type: 'server'}, vm.slot), true).then(function () {
+        vm.slot = null;
+
+        return load();
       });
     }
 
@@ -87,6 +114,11 @@
 
     function selectRange(face, u, size) {
       SlotModal.open(vm.rack, vm.items, {face: face, u: u, size: size, depth: 'half', type: 'server'}, true).then(load);
+    }
+
+    // 0U item (vertical PDU, cable manager) on a side rail.
+    function addZeroU() {
+      SlotModal.open(vm.rack, vm.items, {size: 0, type: 'pdu', face: 'back', rail: 'left'}, true).then(load);
     }
 
     function place(row) {

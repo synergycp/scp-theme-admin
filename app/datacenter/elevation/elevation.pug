@@ -4,11 +4,13 @@ style.
   .dcim-stage h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #909FA7; margin: 0 0 6px; }
   .dcim-stage { --dcim-rack-bg: #eceff1; --dcim-rail: #cfd8dc; --dcim-hole: #90a4ae; --dcim-select: #2196F3; --dcim-highlight: #FF9800;
     --dcim-server: #3F51B5; --dcim-switch: #009688; --dcim-fiber: #F57C00; --dcim-patch: #8D6E63; --dcim-pdu: #F44336; --dcim-ups: #673AB7;
-    --dcim-kvm: #607D8B; --dcim-storage: #2196F3; --dcim-shelf: #90A4AE; --dcim-drawer: #A1887F; --dcim-blank: #78909C; --dcim-reservation: #E91E63; }
+    --dcim-kvm: #607D8B; --dcim-storage: #2196F3; --dcim-shelf: #90A4AE; --dcim-drawer: #A1887F; --dcim-blank: #78909C; --dcim-reservation: #E91E63; --dcim-cable: #455A64; }
   .dcim-elev { display: block; user-select: none; cursor: crosshair; }
   .dcim-elev .item { cursor: pointer; }
   .dcim-elev .item text { fill: #fff; font-size: 11px; pointer-events: none; }
   .dcim-elev .item .it-name { font-weight: 700; font-size: 12px; }
+  .dcim-elev .item.zero-u .it-name { font-size: 10px; }
+  .dcim-elev .rail0 { cursor: default; }
   .dcim-elev .item .it-sub, .dcim-elev .item .it-meta { opacity: .85; }
   .dcim-elev .item.pending .body { fill-opacity: .55; stroke-dasharray: 4 3; stroke-width: 1.5; }
   .dcim-elev .item:hover .body { filter: brightness(1.12); }
@@ -33,6 +35,9 @@ style.
             ng-if="vm.canEdit"
             translate="datacenter.elevation.EDIT_RACK"
           )
+          a.btn.btn-default.btn-xs.pull-right.mr-sm(ng-if="vm.canEdit" ng-click="vm.addZeroU()")
+            i.fa.fa-plus
+            |  {{ 'datacenter.elevation.ADD_ZERO_U' | translate }}
           a.btn.btn-default.btn-xs.pull-right.mr-sm(ng-click="vm.exportCsv()")
             i.fa.fa-file-excel-o
             |  {{ 'datacenter.export.RACK' | translate }}
@@ -46,7 +51,7 @@ style.
         div
           h4(translate="datacenter.elevation.FRONT")
           dcim-elevation-face(
-            rack="vm.rack" items="vm.items" face="front" highlight="vm.highlight" can-edit="vm.canEdit"
+            rack="vm.rack" items="vm.items" face="front" highlight="vm.highlight" slot="vm.slot" can-edit="vm.canEdit"
             on-select-range="vm.selectRange(face, u, size)" on-select-item="vm.selectItem(item)" on-edit-item="vm.editItem(item)"
           )
         div
@@ -55,7 +60,7 @@ style.
         div
           h4(translate="datacenter.elevation.REAR")
           dcim-elevation-face(
-            rack="vm.rack" items="vm.items" face="back" highlight="vm.highlight" can-edit="vm.canEdit"
+            rack="vm.rack" items="vm.items" face="back" highlight="vm.highlight" slot="vm.slot" can-edit="vm.canEdit"
             on-select-range="vm.selectRange(face, u, size)" on-select-item="vm.selectItem(item)" on-edit-item="vm.editItem(item)"
           )
       .panel-footer.text-muted.small(ng-if="vm.canEdit" translate="datacenter.elevation.HELP")
@@ -88,9 +93,19 @@ style.
         tr
           th(translate="datacenter.elevation.details.SWITCHES")
           td(ng-bind="vm.rack.stats.switches")
-        tr(ng-if="vm.rack.power_budget_watts")
+        tr
           th(translate="datacenter.elevation.details.POWER")
-          td {{ vm.rack.stats.power_used_watts }} / {{ vm.rack.power_budget_watts }} W
+          td
+            dcim-power-bar(committed="vm.rack.stats.power_committed_watts" budget="vm.rack.stats.power_budget_watts")
+            .small
+              | {{ 'datacenter.power.USED' | translate }}: {{ vm.rack.stats.power_used_watts | number }} W
+              span(ng-if="vm.rack.stats.power_committed_watts > vm.rack.stats.power_used_watts")
+                |  · {{ 'datacenter.power.PENDING_PART' | translate:{watts: (vm.rack.stats.power_committed_watts - vm.rack.stats.power_used_watts)} }}
+            .small(ng-if="vm.rack.stats.power_free_watts !== null")
+              span(ng-class="{'text-danger': vm.rack.stats.power_free_watts < 0}")
+                | {{ 'datacenter.power.FREE' | translate }}: {{ vm.rack.stats.power_free_watts | number }} W
+            .small.text-warning(ng-if="vm.rack.stats.items_without_power")
+              | {{ 'datacenter.power.ITEMS_WITHOUT_POWER' | translate:{count: vm.rack.stats.items_without_power} }}
 
     .panel.panel-default(ng-if="vm.canEdit")
       .panel-heading

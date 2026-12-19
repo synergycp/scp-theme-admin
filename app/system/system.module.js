@@ -13,6 +13,7 @@
     "app.system.ssh.key",
     "app.system.setting",
     "app.system.template.suggested-change",
+    "app.system.update-status",
     "app.system.theme",
     "app.system.log",
     "app.system.health",

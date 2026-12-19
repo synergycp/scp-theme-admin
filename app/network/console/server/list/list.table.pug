@@ -43,9 +43,14 @@ block columns
       i.fa.fa-exclamation-triangle(
         ng-if="table.certificateNeedsAttention(row)"
       )
-  td(
-    ng-bind="row.version.current.semver || '—'"
-  )
+  td
+    span(ng-bind="row.version.current.semver || '—'")
+    |  
+    span.label.label-warning(
+      ng-if="row.version.is_update_available"
+      translate="console.server.list.UPDATE_AVAILABLE"
+      uib-tooltip="{{ 'console.server.list.UPDATE_AVAILABLE_VERSION' | translate:{version: row.version.latest.semver} }}"
+    )
   td(date="row.health_checked_at")
   td(ng-if="table.showActions")
     .btn-group.btn-group-xs

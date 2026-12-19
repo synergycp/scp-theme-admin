@@ -9,6 +9,8 @@
     "list": {
       "TITLE": "Console Servers",
       "HTTPS_PENDING": "HTTPS pending",
+      "UPDATE_AVAILABLE": "Update available",
+      "UPDATE_AVAILABLE_VERSION": "Version {{version}} is available",
       "heading": {
         "NAME": "Name",
         "HEALTH": "Health",

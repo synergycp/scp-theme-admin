@@ -328,9 +328,12 @@
       } : null;
       data.license_key = osReloadsData[0].licenseKey;
       data.password = provisionForm.input.password;
-      data.disk = {
-        raid: osReloadsData[0].raid,
-        index: osReloadsData[0].index,
+      // The provision endpoint reads these under `install`; sent as `disk` they were ignored.
+      data.install = {
+        disk: {
+          raid: osReloadsData[0].raid,
+          index: osReloadsData[0].index,
+        },
       };
       data.osReloads = osReloadsData; // for `/server/{id}/install` requests, should be deleted before POST `/server/provision` request
 

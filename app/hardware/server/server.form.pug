@@ -219,6 +219,10 @@ div.relative(
         translate-attr="{ 'placeholder': 'server.form.billing.max_bandwidth.PLACEHOLDER' }"
         ng-model="port.max_bandwidth"
         )
+        p.help-block.text-danger(
+          ng-if="!(port.max_bandwidth | isBandwidthSize)"
+          translate="server.form.billing.max_bandwidth.INVALID"
+        )
         p.help-block
           span(translate="server.form.billing.max_bandwidth.modal.HELP_TEXT")
           a(

@@ -118,6 +118,14 @@
         "LABEL": "Disable password reset by email",
         "PLACEHOLDER": "When checked, the \"Forgot your password?\" link is removed from the admin and client login pages, nobody can ask for a password reset email, and reset links that were already sent stop working. Signed-in users can still change their own password, and administrators can still change the passwords of other users."
       },
+      "login_banner_enabled": {
+        "LABEL": "Show login banner",
+        "PLACEHOLDER": "When checked, the message below is shown above the sign-in form on the admin and client login pages, and on the forgot password page."
+      },
+      "login_banner_message": {
+        "LABEL": "Login banner message",
+        "PLACEHOLDER": "Shown as plain text with line breaks kept. Only used when the login banner is turned on."
+      },
       "rate_limit_admin_keys": {
         "LABEL": "Rate limit admin API keys",
         "PLACEHOLDER": "When unchecked, requests authenticated with an Admin-owned API key bypass all rate limiting (login, password reset, 2FA code, SSO)."

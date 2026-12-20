@@ -206,6 +206,7 @@
       "max_bandwidth": {
         "LABEL": "Max Bandwidth",
         "PLACEHOLDER": "e.g. 10TB",
+        "INVALID": "Enter an amount of data such as 500GB or 10TB.",
         "modal": {
           "HELP_TEXT": "Read more about our ",
           "HELP_LINK": "automatic server suspension.",

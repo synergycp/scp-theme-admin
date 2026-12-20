@@ -227,6 +227,10 @@ div(ng-if="provisionForm.billing.max_bandwidth_type !== 'unmetered'")
         placeholder="{{ 'server.form.billing.max_bandwidth.PLACEHOLDER' | translate }}"
         ng-model="provisionForm.billing.max_bandwidth"
       )
+    p.help-block.text-danger(
+      ng-if="!(provisionForm.billing.max_bandwidth | isBandwidthSize)"
+      translate="server.form.billing.max_bandwidth.INVALID"
+    )
     p.help-block
       span(translate="server.form.billing.max_bandwidth.modal.HELP_TEXT")
       a(

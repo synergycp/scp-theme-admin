@@ -232,6 +232,10 @@
       "LABEL": "Provisioning Hold",
       "DESCRIPTION": "Exclude this server from automatic provisioning"
     },
+    "client_bmc_reset": {
+      "LABEL": "Client Reset BMC",
+      "DESCRIPTION": "Let clients reset the BMC on this server even when the Reset BMC button is disabled for clients in the Server settings"
+    },
     "port": {
       "ADD": "Add Port",
       "max_bandwidth": {
@@ -452,6 +456,12 @@
   },
   "list": {
     "TITLE": "Servers",
+    "bulk": {
+      "client_bmc_reset": {
+        "SET": "Set Client Reset BMC",
+        "UNSET": "Unset Client Reset BMC"
+      }
+    },
     "filter": {
       "search": {
         "LABEL": "Search",

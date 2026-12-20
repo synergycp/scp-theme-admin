@@ -161,6 +161,10 @@
       "LABEL": "Console Session Expiration",
       "PLACEHOLDER": "How many hours a console session stays alive before the cleanup job closes it. Default 4. The job runs every 30 minutes and always compares against the current value, so lowering this closes sessions that are already older than the new limit."
     },
+    "client_bmc_reset_disabled": {
+      "LABEL": "Disable Reset BMC for clients",
+      "PLACEHOLDER": "When checked, clients do not see the Reset BMC button and cannot reset the BMC of their servers. Administrators can still reset it. To keep it available on individual servers, turn on \"Client Reset BMC\" on the server's edit page or with the bulk action on the server list."
+    },
     "sync_deprecated_templates": {
       "LABEL": "Sync deprecated templates",
       "PLACEHOLDER": "When enabled, OS templates the catalog marks as deprecated are added and updated like any other. When disabled, deprecated templates are skipped entirely; deprecated templates already in the app are left as they are."

@@ -41,6 +41,14 @@
         "Unset Provisioning Hold",
         list.patch.bind(null, { provisioning_hold: false })
       );
+      list.bulk.add(
+        $translate.instant("server.list.bulk.client_bmc_reset.SET"),
+        list.patch.bind(null, { client_bmc_reset: true })
+      );
+      list.bulk.add(
+        $translate.instant("server.list.bulk.client_bmc_reset.UNSET"),
+        list.patch.bind(null, { client_bmc_reset: false })
+      );
       list.bulk.add("Run Switch Commands", switchCommands);
       list.bulk.add("Delete", confirm.delete);
       list.bulk.add($translate.instant("server.modal.launch-kvm.TITLE"), handler(ServerAssign.launchKvm));

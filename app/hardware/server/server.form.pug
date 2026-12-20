@@ -398,3 +398,9 @@ hr
     ng-model="serverForm.input.provisioning_hold"
   )
     span(translate="server.form.provisioning_hold.DESCRIPTION")
+
++label("server.form.client_bmc_reset.LABEL")
+  +checkbox(null, "client_bmc_reset")(
+    ng-model="serverForm.input.client_bmc_reset"
+  )
+    span(translate="server.form.client_bmc_reset.DESCRIPTION")

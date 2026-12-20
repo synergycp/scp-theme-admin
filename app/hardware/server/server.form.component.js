@@ -5,6 +5,7 @@
     srv_id: "",
     nickname: "",
     provisioning_hold: false,
+    client_bmc_reset: false,
     billing: {
       id: "",
       date: "",

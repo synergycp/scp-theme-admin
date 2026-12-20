@@ -170,6 +170,32 @@
       "PLACEHOLDER": "When enabled, OS templates the catalog marks as deprecated are added and updated like any other. When disabled, deprecated templates are skipped entirely; deprecated templates already in the app are left as they are."
     }
   },
+  "Logging": {
+    "log_destination_type": {
+      "LABEL": "Log Destination",
+      "PLACEHOLDER": "Send a copy of each new log entry to an external log server. None sends nothing."
+    },
+    "log_destination_host": {
+      "LABEL": "Host",
+      "PLACEHOLDER": "Hostname or IP address of the log server, without http:// or a port."
+    },
+    "log_destination_protocol": {
+      "LABEL": "Protocol",
+      "PLACEHOLDER": "Syslog: UDP, TCP or TLS. GELF: UDP, TCP, TLS, HTTP or HTTPS. OpenTelemetry: HTTP or HTTPS (OTLP/HTTP)."
+    },
+    "log_destination_port": {
+      "LABEL": "Port",
+      "PLACEHOLDER": "Leave empty for the default: 514 for Syslog (6514 over TLS), 12201 for GELF, 4318 for OpenTelemetry."
+    },
+    "log_destination_level": {
+      "LABEL": "Minimum Log Level",
+      "PLACEHOLDER": "Only log entries at this level or above are sent."
+    },
+    "log_destination_verify_certificate": {
+      "LABEL": "Verify the log server's certificate",
+      "PLACEHOLDER": "Applies to TLS and HTTPS. Turn off only for a log server with a self-signed certificate."
+    }
+  },
   "Bandwidth": {
     "poll_granularity": {
       "LABEL": "Bandwidth Poll Granularity",

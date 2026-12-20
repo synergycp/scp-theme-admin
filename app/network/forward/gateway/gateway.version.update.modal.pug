@@ -13,11 +13,6 @@ block body
   p(translate=lang+".COMMAND")
   pre
     code
-      | cd /tmp && wget https://install.synergycp.com/bm/gateway-installer.sh && bash gateway-installer.sh
+      | curl -fsSL https://install.synergycp.com/bm/gateway-installer.sh | bash
+  p(translate=lang+".REQUIREMENTS")
   p(translate=lang+".NEXT_STEPS")
-  .form-horizontal.clearfix
-    +field(lang + ".api_key.LABEL")(
-      placeholder="{{ '"+lang+".api_key.PLACEHOLDER' | translate }}"
-      ng-model="modal.api_key"
-    )
-

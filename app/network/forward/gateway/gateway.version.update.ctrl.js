@@ -11,7 +11,6 @@ function ForwardGatewayVersionUpdateCtrl(Loader, _, data) {
   modal.loader = Loader();
   modal.submit = onSubmit;
   modal.data = (data || {});
-  modal.api_key = '';
   _.assign(modal.data, {
     submitClass: 'btn-primary',
   });
@@ -23,7 +22,6 @@ function ForwardGatewayVersionUpdateCtrl(Loader, _, data) {
   function onSubmit() {
     return modal.loader.during(
       modal.data.gateway.patch({
-        api_key: modal.api_key,
         resync: true,
         refresh_health: true,
       }).then(function (gateway) {

@@ -456,12 +456,6 @@
   },
   "list": {
     "TITLE": "Servers",
-    "bulk": {
-      "client_bmc_reset": {
-        "SET": "Set Client Reset BMC",
-        "UNSET": "Unset Client Reset BMC"
-      }
-    },
     "filter": {
       "search": {
         "LABEL": "Search",

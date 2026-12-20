@@ -42,11 +42,11 @@
         list.patch.bind(null, { provisioning_hold: false })
       );
       list.bulk.add(
-        $translate.instant("server.list.bulk.client_bmc_reset.SET"),
+        "Set Client Reset BMC",
         list.patch.bind(null, { client_bmc_reset: true })
       );
       list.bulk.add(
-        $translate.instant("server.list.bulk.client_bmc_reset.UNSET"),
+        "Unset Client Reset BMC",
         list.patch.bind(null, { client_bmc_reset: false })
       );
       list.bulk.add("Run Switch Commands", switchCommands);

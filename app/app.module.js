@@ -11,5 +11,6 @@
       'app.hardware',
       'app.permission',
       'app.system',
+      'app.layout.breadcrumbs',
     ]);
 })();

@@ -50,31 +50,30 @@ div(style="margin-bottom: 15px")
                       li(ng-repeat="item in statCol.items")
                         span(translate="bandwidth.stats.{{ item.label }}")
                         span(ng-bind="': ' + item.value")
-              .bandwidth-loaded(ng-if="bandwidth.billing.isActive")
-                uib-progressbar.progress-min-text(
-                  value="bandwidth.billing.percent"
-                  type="bandwidth.billing.percent > 95 ? 'danger' : 'info'"
-                )
-                  | {{ bandwidth.billing.percent }}%
+              .bandwidth-billing
+                .bandwidth-billing-spacer(aria-hidden="true")
+                  .progress.progress-min-text
+                  p.help-block &nbsp;
+                div(ng-if="bandwidth.billing.isActive")
+                  uib-progressbar.progress-min-text(
+                    value="bandwidth.billing.percent"
+                    type="bandwidth.billing.percent > 95 ? 'danger' : 'info'"
+                  )
+                    | {{ bandwidth.billing.percent }}%
 
-                p.help-block(
-                  ng-init="billing = bandwidth.billing"
-                  translate="bandwidth.billing.USAGE"
-                  translate-value-max="{{ billing.max | bitsToSize }}"
-                  translate-value-used="{{ billing.used | bitsToSize }}"
-                  translate-value-since="{{ billing.cycleStart }}"
-                )
-                p.help-block(
-                  ng-if="bandwidth.billing.type === 'ingress' || bandwidth.billing.type === 'egress'"
-                  translate="bandwidth.billing.type.{{ bandwidth.billing.type }}"
-                )
-              p.help-block.bandwidth-loaded(
-                ng-if="bandwidth.billing.isLoaded && !bandwidth.billing.isActive"
-                translate="bandwidth.billing.UNMETERED"
-              )
-              .bandwidth-placeholder(ng-if="!bandwidth.billing.isLoaded")
-                .progress.progress-min-text.invisible
-                p.help-block &nbsp;
+                  p.help-block(
+                    ng-init="billing = bandwidth.billing"
+                    translate="bandwidth.billing.USAGE"
+                    translate-value-max="{{ billing.max | bitsToSize }}"
+                    translate-value-used="{{ billing.used | bitsToSize }}"
+                    translate-value-since="{{ billing.cycleStart }}"
+                  )
+                  p.help-block(
+                    ng-if="bandwidth.billing.type === 'ingress' || bandwidth.billing.type === 'egress'"
+                    translate="bandwidth.billing.type.{{ bandwidth.billing.type }}"
+                  )
+                div(ng-if="bandwidth.billing.isLoaded && !bandwidth.billing.isActive")
+                  p.help-block(translate="bandwidth.billing.UNMETERED")
         .bandwidth-placeholder(ng-if="!panel.state.loader.hasLoaded")
           ul.nav.nav-tabs
             li.active
@@ -85,5 +84,7 @@ div(style="margin-bottom: 15px")
                 .bandwidth-graph-box
                 .bandwidth-graph-timezone &nbsp;
               .panel-body.bandwidth-stats
-              .progress.progress-min-text.invisible
-              p.help-block &nbsp;
+              .bandwidth-billing
+                .bandwidth-billing-spacer(aria-hidden="true")
+                  .progress.progress-min-text
+                  p.help-block &nbsp;

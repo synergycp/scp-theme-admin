@@ -141,6 +141,14 @@
       "sso_key_expiration_seconds": {
         "LABEL": "SSO Link Expiration",
         "PLACEHOLDER": "How long, in seconds, a single sign-on link (welcome, bandwidth, verification and install emails, WHMCS) stays valid before it is used. Minimum 300. Once used, a link stops working 5 minutes later."
+      },
+      "client_purge_enabled": {
+        "LABEL": "Delete client accounts that have no servers",
+        "PLACEHOLDER": "When checked, a client account that has had no servers for the number of days below is deleted automatically, the same way as with the Delete button on the client list. Accounts are checked once a day. The days are counted from the first check after this is turned on, so no account is deleted sooner than that many days from now. Clients who can reach another client's servers as a sub client or super client are kept. Each deletion is recorded in the logs."
+      },
+      "client_purge_days": {
+        "LABEL": "Days without servers before a client account is deleted",
+        "PLACEHOLDER": "Only used when the setting above is checked. Minimum 1. Giving the client a server again starts the count from zero."
       }
     }
   },

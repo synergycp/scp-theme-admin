@@ -38,6 +38,7 @@
   },
   "overrides": {
     "merge": "^2.1.1",
-    "ws": "^8.23.1"
+    "ws": "^8.23.1",
+    "postcss-svgo": "npm:postcss-normalize-charset@^6.0.2"
   }
 }

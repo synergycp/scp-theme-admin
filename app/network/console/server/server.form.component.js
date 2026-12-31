@@ -5,6 +5,8 @@
         name: '',
         hostname: '',
         port: 3000,
+        use_https: false,
+        https_port: 3443,
         api_key: '',
     };
 
@@ -55,7 +57,12 @@
         }
 
         function getData() {
-            var data = _.clone(consoleServerForm.input);
+            // `https` is status the API reports, not a setting. An empty
+            // port means "use the default".
+            var data = _.omit(consoleServerForm.input, 'https');
+            if (!data.https_port) {
+                delete data.https_port;
+            }
             data.groups = _.map(consoleServerForm.groups.selected, 'id');
             return data;
         }

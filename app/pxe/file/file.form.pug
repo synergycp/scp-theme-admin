@@ -58,6 +58,42 @@ hr
     ng-model="pxeFileForm.input.http.use_https"
   )
 
+div(ng-if="pxeFileForm.input.http.use_https")
+  +field("{{ 'pxe.file.form.https.port.LABEL' | translate }}", "https_port")(
+    placeholder="{{ 'pxe.file.form.https.port.PLACEHOLDER' | translate }}"
+    ng-model="pxeFileForm.input.http.https_port"
+  )
+  +label("{{ 'pxe.file.form.https.status.LABEL' | translate }}")
+    p.form-control-static.text-success(
+      ng-if="pxeFileForm.input.http.https.in_use"
+      translate="pxe.file.form.https.status.IN_USE"
+    )
+    p.form-control-static.text-warning(
+      ng-if="!pxeFileForm.input.http.https.in_use"
+    )
+      span(
+        ng-if="pxeFileForm.input.http.https.error"
+        ng-bind="pxeFileForm.input.http.https.error"
+      )
+      span(
+        ng-if="!pxeFileForm.input.http.https.error"
+        translate="pxe.file.form.https.status.PENDING"
+      )
+    p.help-block(translate="pxe.file.form.https.HELP")
+  div(ng-if="pxeFileForm.input.http.https.in_use && pxeFileForm.input.http.https.certificate.expires_at")
+    +label("{{ 'pxe.file.form.https.certificate.LABEL' | translate }}")
+      p.form-control-static(
+        date="pxeFileForm.input.http.https.certificate.expires_at"
+        format="medium"
+      )
+      p.form-control-static.text-warning(
+        ng-if="pxeFileForm.input.http.https.certificate.error"
+      )
+        span(translate="pxe.file.form.https.certificate.RENEWAL_FAILED")
+        |  
+        span(ng-bind="pxeFileForm.input.http.https.certificate.error")
+      p.help-block(translate="pxe.file.form.https.certificate.HELP")
+
 +field("{{ 'pxe.file.form.api_key.LABEL' | translate }}", "api_key")(
   ng-model="pxeFileForm.input.http.api_key"
 )
@@ -71,3 +107,35 @@ hr
   ng-model="pxeFileForm.input.ssh.public_key"
 )
 
+div(ng-if="pxeFileForm.form.input.id")
+  +label("{{ 'pxe.file.form.ssh.host_key.LABEL' | translate }}")
+    div(ng-if="pxeFileForm.form.input.ssh.host_key")
+      p.form-control-static
+        code {{ pxeFileForm.form.input.ssh.host_key.type }} {{ pxeFileForm.form.input.ssh.host_key.fingerprint }}
+        br
+        small.text-muted(
+          ng-if="pxeFileForm.form.input.ssh.host_key.recorded_at",
+          translate="pxe.file.form.ssh.host_key.RECORDED",
+          translate-value-date="{{ pxeFileForm.form.input.ssh.host_key.recorded_at.unix * 1000 | date:'medium' }}"
+        )
+    div(ng-if="!pxeFileForm.form.input.ssh.host_key")
+      p.form-control-static.text-warning(
+        ng-if="!pxeFileForm.form.input.ssh.host_key_checked",
+        translate="pxe.file.form.ssh.host_key.NOT_CHECKED"
+      )
+      p.form-control-static.text-muted(
+        ng-if="pxeFileForm.form.input.ssh.host_key_checked && pxeFileForm.form.input.parent",
+        translate="pxe.file.form.ssh.host_key.CHECKED_BY_PARENT"
+      )
+      p.form-control-static.text-muted(
+        ng-if="pxeFileForm.form.input.ssh.host_key_checked && !pxeFileForm.form.input.parent",
+        translate="pxe.file.form.ssh.host_key.NOT_RECORDED"
+      )
+    p.form-control-static.text-danger(
+      ng-if="pxeFileForm.form.input.health.sync_error",
+      ng-bind="pxeFileForm.syncErrorText(pxeFileForm.form.input.health.sync_error)"
+    )
+    +checkbox("{{ 'pxe.file.form.ssh.host_key.RESET' | translate }}")(
+      ng-model="pxeFileForm.input.reset_ssh_host_key"
+    )
+    p.help-block(translate="pxe.file.form.ssh.host_key.HELP_TEXT")

@@ -26,18 +26,24 @@
     Loader,
     Modal,
     Api,
+    Permission,
     $state
   ) {
     var buttons = this;
 
     buttons.loader = Loader();
+    buttons.canWrite = false;
     buttons.$onInit = init;
     buttons.delete = doDelete;
     buttons.overwrite = doOverwrite;
 
     //////////
 
-    function init() {}
+    function init() {
+      Permission.has("pxe.settings.write").then(function (can) {
+        buttons.canWrite = can;
+      });
+    }
 
     function doDelete() {
       return buttons.loader.during(

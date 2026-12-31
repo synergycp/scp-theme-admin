@@ -17,7 +17,7 @@
   /**
    * @ngInject
    */
-  function PackageVersionCardCtrl(Loader, _, Modal, ApiUpload) {
+  function PackageVersionCardCtrl(Loader, _, Modal, ApiUpload, PackageUpload) {
     var version = this;
 
     version.loader = Loader();
@@ -29,10 +29,18 @@
       upload: upload,
       package: null,
     };
+    version.canUpload = false;
+    version.uploadTurnedOff = false;
+    version.uploadHelpUrl = PackageUpload.helpUrl;
 
     //////////
 
-    function init() {}
+    function init() {
+      PackageUpload.check().then(function (upload) {
+        version.canUpload = upload.can;
+        version.uploadTurnedOff = upload.isTurnedOff;
+      });
+    }
 
     function upload() {
       return version.loader.during(

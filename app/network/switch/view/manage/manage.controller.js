@@ -24,11 +24,13 @@
     $stateParams,
     $state,
     $scope,
+    Breadcrumbs,
     $q,
     _
   ) {
     var vm = this;
     var $api;
+    var showNameInTrail = Breadcrumbs.record();
     var panelContext = {};
 
     vm.switch = {
@@ -83,6 +85,7 @@
 
       $scope.$evalAsync(function () {
         _.assign(vm.switch, response);
+        showNameInTrail(response);
         vm.switch.patch = patchSwitch;
 
         defer.resolve(vm.switch);

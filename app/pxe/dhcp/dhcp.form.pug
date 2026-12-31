@@ -21,6 +21,30 @@ include /resources/angle/pug/mixins/form
     ng-model="pxeDhcpForm.input.http.use_https"
   )
 
+div(ng-if="pxeDhcpForm.input.http.use_https")
+  +field("{{ 'pxe.dhcp.form.https.port.LABEL' | translate }}", "https_port")(
+    placeholder="{{ 'pxe.dhcp.form.https.port.PLACEHOLDER' | translate }}"
+    ng-model="pxeDhcpForm.input.http.https_port"
+  )
+    p.help-block(translate="pxe.dhcp.form.https.HELP")
+  div(ng-if="pxeDhcpForm.form.input.id")
+    +label("{{ 'pxe.dhcp.form.https.status.LABEL' | translate }}")
+      p.form-control-static.text-success(
+        ng-if="pxeDhcpForm.form.input.http.https.in_use"
+        translate="pxe.dhcp.form.https.status.IN_USE"
+      )
+      p.form-control-static.text-warning(
+        ng-if="!pxeDhcpForm.form.input.http.https.in_use"
+      )
+        span(
+          ng-if="pxeDhcpForm.form.input.http.https.error"
+          ng-bind="pxeDhcpForm.form.input.http.https.error"
+        )
+        span(
+          ng-if="!pxeDhcpForm.form.input.http.https.error"
+          translate="pxe.dhcp.form.https.status.PENDING"
+        )
+
 +field("{{ 'pxe.dhcp.form.api_key.LABEL' | translate }}", "name")(
   ng-model="pxeDhcpForm.input.http.api_key"
 )

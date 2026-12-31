@@ -23,6 +23,38 @@
     },
     "bandwidth_default_home": {
       "LABEL": "Bandwidth Default Home"
+    },
+    "client_login_disabled": {
+      "LABEL": "Disable direct client logins",
+      "PLACEHOLDER": "When checked, clients cannot sign in to the client panel with their email and password, use the sign-in links in emails, reset their password or use API keys of their own. Clients who are signed in are signed out. Clients can still be signed in by an Integration (e.g. the Manage button and embedded client area of a billing system such as WHMCS) and by administrators using Login as Client. Administrator logins are not affected."
+    },
+    "client_login_redirect_url": {
+      "LABEL": "Client login redirect URL",
+      "PLACEHOLDER": "Only used while direct client logins are disabled. Clients who open the client panel login page, or a sign-in link from an email, are sent to this address instead, e.g. https://billing.example.com/clientarea.php. Leave empty to show a notice that logins are disabled."
+    },
+    "client_default_sso_only": {
+      "LABEL": "New clients: single sign-on only",
+      "PLACEHOLDER": "When checked, clients created by an administrator or an Integration start with \"Single sign-on only\" turned on, unless the request says otherwise. It can be changed per client on the client's page. Existing clients, and sub clients created by clients, are not affected."
+    },
+    "client_default_sub_clients_disabled": {
+      "LABEL": "New clients: cannot add sub clients",
+      "PLACEHOLDER": "When checked, new clients start with \"Cannot add sub clients, super clients or share servers\" turned on, unless the request says otherwise. It can be changed per client on the client's page. Existing clients are not affected."
+    },
+    "turnstile_admin_login": {
+      "LABEL": "Turnstile on the administrator login",
+      "PLACEHOLDER": "When checked, the administrator login and forgot password pages ask for a Cloudflare Turnstile check. Only takes effect once the site key and the secret key are both saved. Scripts that sign in with a username and password stop working while this is on: use an API key for them. If nobody can sign in, run \"php artisan turnstile:disable\" on the server."
+    },
+    "turnstile_client_login": {
+      "LABEL": "Turnstile on the client login",
+      "PLACEHOLDER": "When checked, the client login and forgot password pages ask for a Cloudflare Turnstile check. Only takes effect once the site key and the secret key are both saved. Clients signed in by an Integration (e.g. a billing system) or by an administrator are not asked."
+    },
+    "turnstile_site_key": {
+      "LABEL": "Turnstile site key",
+      "PLACEHOLDER": "From a Turnstile widget in your Cloudflare account. The widget's hostname list must include the admin and client panel hostnames."
+    },
+    "turnstile_secret_key": {
+      "LABEL": "Turnstile secret key",
+      "PLACEHOLDER": "The secret key of the same Turnstile widget."
     }
   },
   "Email Settings": {
@@ -37,6 +69,10 @@
     },
     "email_method": {
       "LABEL": "Email Method"
+    },
+    "disable_client_emails": {
+      "LABEL": "Disable sending emails to clients",
+      "PLACEHOLDER": "When enabled, no email addressed to a client is sent (account, password reset, suspension, bandwidth and OS-install notifications). Emails to admins are unaffected."
     }
   },
   "SMTP Settings": {
@@ -69,6 +105,50 @@
       "session_duration": {
         "LABEL": "Session Duration",
         "PLACEHOLDER": "Default Session Duration, in minutes. Applies to clients and administrators. Sessions auto-renew while active. Set to 0 for no session expiration."
+      },
+      "session_max_age": {
+        "LABEL": "Maximum Session Length",
+        "PLACEHOLDER": "In hours. Clients and administrators are asked to sign in again this long after they signed in, even while active. Set to 0 for no limit. Not used when Session Duration is 0."
+      },
+      "require_admin_2fa": {
+        "LABEL": "Require two factor authentication for administrators",
+        "PLACEHOLDER": "When checked, every administrator must have two factor authentication turned on and cannot turn it off. Administrators who have not set it up yet can still sign in, but can only reach its setup (Account > Security) until they have. You need two factor authentication on your own account before you can check this. API keys that administrators created for scripts are not affected, and neither are clients."
+      },
+      "password_reset_disabled": {
+        "LABEL": "Disable password reset by email",
+        "PLACEHOLDER": "When checked, the \"Forgot your password?\" link is removed from the admin and client login pages, nobody can ask for a password reset email, and reset links that were already sent stop working. Signed-in users can still change their own password, and administrators can still change the passwords of other users."
+      },
+      "login_banner_enabled": {
+        "LABEL": "Show login banner",
+        "PLACEHOLDER": "When checked, the message below is shown above the sign-in form on the admin and client login pages, and on the forgot password page."
+      },
+      "login_banner_message": {
+        "LABEL": "Login banner message",
+        "PLACEHOLDER": "Shown as plain text with line breaks kept. Only used when the login banner is turned on."
+      },
+      "rate_limit_admin_keys": {
+        "LABEL": "Rate limit admin API keys",
+        "PLACEHOLDER": "When unchecked, requests authenticated with an Admin-owned API key bypass all rate limiting (login, password reset, 2FA code, SSO)."
+      },
+      "cors_restrict_origins": {
+        "LABEL": "Limit browser access to the API",
+        "PLACEHOLDER": "When checked, only the admin and client panels, the websites listed below and the Allowed Website of each Integration can call the API from a browser. Other websites are refused. If your billing system (e.g. the WHMCS client area) calls the API from its own pages, list its website first. API calls that do not come from a browser are not affected."
+      },
+      "cors_allowed_origins": {
+        "LABEL": "Additional websites allowed to call the API",
+        "PLACEHOLDER": "Website addresses (e.g. https://billing.example.com) separated by new lines. Only used when browser access to the API is limited."
+      },
+      "sso_key_expiration_seconds": {
+        "LABEL": "SSO Link Expiration",
+        "PLACEHOLDER": "How long, in seconds, a single sign-on link (welcome, bandwidth, verification and install emails, WHMCS) stays valid before it is used. Minimum 300. Once used, a link stops working 5 minutes later."
+      },
+      "client_purge_enabled": {
+        "LABEL": "Delete client accounts that have no servers",
+        "PLACEHOLDER": "When checked, a client account that has had no servers for the number of days below is deleted automatically, the same way as with the Delete button on the client list. Accounts are checked once a day. The days are counted from the first check after this is turned on, so no account is deleted sooner than that many days from now. Clients who can reach another client's servers as a sub client or super client are kept. Each deletion is recorded in the logs."
+      },
+      "client_purge_days": {
+        "LABEL": "Days without servers before a client account is deleted",
+        "PLACEHOLDER": "Only used when the setting above is checked. Minimum 1. Giving the client a server again starts the count from zero."
       }
     }
   },
@@ -80,6 +160,48 @@
     "catalog_auto_sync": {
       "LABEL": "Templates Catalog Sync",
       "PLACEHOLDER": "When enabled, automatically syncs OS templates from the catalog server."
+    },
+    "set_disk_boot_on_install": {
+      "LABEL": "Switch boot device to disk after OS install",
+      "PLACEHOLDER": "When enabled, the server's IPMI permanent boot device and one-time boot flag are set to disk when the OS installer reaches the packages step, and again when the last install for the server is deleted. Disable this if you manage boot order outside of SynergyCP (e.g. servers left on network-first boot order, or a DHCP/iPXE setup that hands off to the local disk)."
+    },
+    "console_session_expiration_hours": {
+      "LABEL": "Console Session Expiration",
+      "PLACEHOLDER": "How many hours a console session stays alive before the cleanup job closes it. Default 4. The job runs every 30 minutes and always compares against the current value, so lowering this closes sessions that are already older than the new limit."
+    },
+    "client_bmc_reset_disabled": {
+      "LABEL": "Disable Reset BMC for clients",
+      "PLACEHOLDER": "When checked, clients do not see the Reset BMC button and cannot reset the BMC of their servers. Administrators can still reset it. To keep it available on individual servers, turn on \"Client Reset BMC\" on the server's edit page or with the bulk action on the server list."
+    },
+    "sync_deprecated_templates": {
+      "LABEL": "Sync deprecated templates",
+      "PLACEHOLDER": "When enabled, OS templates the catalog marks as deprecated are added and updated like any other. When disabled, deprecated templates are skipped entirely; deprecated templates already in the app are left as they are."
+    }
+  },
+  "Logging": {
+    "log_destination_type": {
+      "LABEL": "Log Destination",
+      "PLACEHOLDER": "Send a copy of each new log entry to an external log server. None sends nothing."
+    },
+    "log_destination_host": {
+      "LABEL": "Host",
+      "PLACEHOLDER": "Hostname or IP address of the log server, without http:// or a port."
+    },
+    "log_destination_protocol": {
+      "LABEL": "Protocol",
+      "PLACEHOLDER": "Syslog: UDP, TCP or TLS. GELF: UDP, TCP, TLS, HTTP or HTTPS. OpenTelemetry: HTTP or HTTPS (OTLP/HTTP)."
+    },
+    "log_destination_port": {
+      "LABEL": "Port",
+      "PLACEHOLDER": "Leave empty for the default: 514 for Syslog (6514 over TLS), 12201 for GELF, 4318 for OpenTelemetry."
+    },
+    "log_destination_level": {
+      "LABEL": "Minimum Log Level",
+      "PLACEHOLDER": "Only log entries at this level or above are sent."
+    },
+    "log_destination_verify_certificate": {
+      "LABEL": "Verify the log server's certificate",
+      "PLACEHOLDER": "Applies to TLS and HTTPS. Turn off only for a log server with a self-signed certificate."
     }
   },
   "Bandwidth": {

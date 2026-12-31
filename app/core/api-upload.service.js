@@ -19,14 +19,14 @@
     //////////
 
     function upload(method, url, file, data) {
-      url = Api.baseUrl() + '/' + url + '?key=' + ApiKey.get();
+      url = Api.baseUrl() + '/' + url;
       data._method = method; // Laravel bug handling multipart/form-data w/ PATCH
       file.upload = Upload.upload({
         url: url,
         method: 'POST',
         data: data,
         headers: {
-        //  'Content-Type': 'application/x-www-form-urlencoded',
+          Authorization: 'Bearer ' + ApiKey.get(),
         },
       });
 

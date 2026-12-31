@@ -18,11 +18,13 @@
     $stateParams,
     ServerManage,
     $scope,
+    Breadcrumbs,
     $q,
     _
   ) {
     var vm = this;
     var $api;
+    var showNameInTrail = Breadcrumbs.record();
 
     vm.server = {
       load: loadServer,
@@ -85,6 +87,7 @@
 
       $scope.$evalAsync(function() {
         _.assign(vm.server, response);
+        showNameInTrail(response);
         vm.server.patch = patchServer;
 
         defer.resolve(vm.server);
